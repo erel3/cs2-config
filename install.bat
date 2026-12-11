@@ -1,5 +1,7 @@
 @echo off
 chcp 65001 >nul 2>&1
+:: Keep this file ASCII-only: after chcp 65001, cmd misreads lines holding multi-byte
+:: characters (an em dash was enough) and runs fragments of words as commands.
 title CS2 Config Installer (offline)
 
 :: This script installs configs from the same folder it's in.
@@ -94,7 +96,7 @@ copy /y "%HERE%cfg\autoexec.cfg" "%CFG%\autoexec.cfg" >nul
 echo   autoexec.cfg OK
 
 echo.
-echo Done! Launch CS2 — settings apply automatically.
+echo Done! Launch CS2 - settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
 echo For practice mode, type 'practice' in console ('practice_off' to leave).
 pause

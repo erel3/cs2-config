@@ -62,7 +62,7 @@ function Patched($name, $url) {
     $src = Get-Content -Raw "$repo\$name"
     if ($name -eq "setup.ps1") { $src = $src -replace '(?s)\$hosts = @\(.*?\)', "`$hosts = @(`"$url`")" }
     else                       { $src = $src -replace '(set "HOST\d=)[^"]+', "`${1}$url" }
-    Check ($src -notmatch "jsdelivr") "${name}: every mirror replaced"
+    Check ($src -notmatch 'cs2-config(@|/)main"') "${name}: every mirror replaced"
     $out = Join-Path $work $name
     Set-Content -Path $out -Value $src -NoNewline -Encoding utf8NoBOM
     $out

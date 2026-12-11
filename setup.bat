@@ -1,8 +1,10 @@
 @echo off
 chcp 65001 >nul 2>&1
+:: Keep this file ASCII-only: after chcp 65001, cmd misreads lines holding multi-byte
+:: characters (an em dash was enough) and runs fragments of words as commands.
 title CS2 Config Installer
 
-:: Multiple public GitHub mirrors — tried in order per file, first-reachable wins.
+:: Multiple public GitHub mirrors - tried in order per file, first-reachable wins.
 :: All are free auto-proxies of the public repo; no deploy step on our side.
 :: File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
 :: Everything goes into <game>\cfg\erel3\ except autoexec.cfg, so uninstall =
@@ -42,7 +44,7 @@ set "CFG="
 if exist "%STEAM%\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg" (
     set "CFG=%STEAM%\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
 )
-:: Parse libraryfolders.vdf — tokens=4 splits on quotes: ""path"<tabs>"PATH_HERE"" → token 4 = PATH_HERE
+:: Parse libraryfolders.vdf - tokens=4 splits on quotes: ""path"<tabs>"PATH_HERE"" -> token 4 = PATH_HERE
 if not defined CFG if exist "%STEAM%\steamapps\libraryfolders.vdf" (
     for /f "usebackq tokens=4 delims=^"" %%L in (`findstr /c:"\"path\"" "%STEAM%\steamapps\libraryfolders.vdf"`) do (
         set "LIB=%%L"
@@ -69,7 +71,7 @@ set "STAGE=%CFG%\erel3.new"
 if exist "%STAGE%" rmdir /s /q "%STAGE%"
 mkdir "%STAGE%"
 
-:: Download manifest first — drives file list and autoexec
+:: Download manifest first - drives file list and autoexec
 echo.
 echo Fetching manifest...
 set "MANIFEST_OK="
@@ -95,7 +97,7 @@ for /f "usebackq eol=#" %%a in ("%STAGE%\manifest.txt") do call :fetch "erel3/%%
 call :fetch "autoexec.cfg" "autoexec.cfg"
 if "%DL_FAIL%"=="1" (
     echo.
-    echo One or more downloads failed on ALL mirrors — every GitHub proxy blocked. Nothing changed.
+    echo One or more downloads failed on ALL mirrors - every GitHub proxy blocked. Nothing changed.
     echo Try a mobile hotspot and re-run, or use Method 4 ^(zip + install.bat^) from the README.
     rmdir /s /q "%STAGE%"
     pause
@@ -115,7 +117,7 @@ move /y "%CFG%\erel3\autoexec.cfg" "%CFG%\autoexec.cfg" >nul
 echo Installed to %CFG%\erel3 + autoexec.cfg
 
 echo.
-echo Done! Launch CS2 — settings apply automatically.
+echo Done! Launch CS2 - settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
 echo For practice mode, type 'practice' in console ('practice_off' to leave).
 pause
