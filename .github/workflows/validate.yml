@@ -6,12 +6,22 @@ on:
       - "**/*.cfg"
       - "cfg/erel3/manifest.txt"
       - "validate.py"
+      - "setup.ps1"
+      - "setup.bat"
+      - "install.bat"
+      - "setup-mac.sh"
+      - "tests/**"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
       - "**/*.cfg"
       - "cfg/erel3/manifest.txt"
       - "validate.py"
+      - "setup.ps1"
+      - "setup.bat"
+      - "install.bat"
+      - "setup-mac.sh"
+      - "tests/**"
   schedule:
     - cron: "0 6 * * 1"   # weekly: catch Valve renaming/removing cvars before a match does
   workflow_dispatch:
@@ -31,3 +41,22 @@ jobs:
           done
       - name: Run validate.py
         run: python3 validate.py
+
+  # Installers run against a fake Steam install, mirrors swapped for this
+  # commit's files. A failure here emails whoever pushed (GitHub default).
+  installers-windows:
+    runs-on: windows-latest
+    steps:
+      # club PCs download the LF files GitHub serves; test those bytes, not a CRLF checkout
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: setup.ps1, setup.bat, install.bat
+        shell: pwsh
+        run: ./tests/windows.ps1
+
+  installers-mac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: setup-mac.sh
+        run: bash tests/mac.sh
