@@ -115,39 +115,37 @@ def extract_refs(cfg_path):
                 continue
             yield (i, head, parts[1:])
 
-VALID_KINDS = {"always", "prompt", "extra"}
+OUR_DIR = ROOT / "cfg" / "erel3"
 
 def check_manifest():
-    """Ensure cfg/manifest.txt and cfg/*.cfg are in sync, kinds are valid,
-    and prompt-kind entries have a non-empty prompt text."""
-    manifest = ROOT / "cfg" / "manifest.txt"
+    """Ensure cfg/erel3/manifest.txt and cfg/erel3/*.cfg are in sync, autoexec.cfg
+    is the only file at the cfg/ root (uninstall = delete erel3/ + autoexec.cfg),
+    and every `exec` in it resolves to a file."""
+    manifest = OUR_DIR / "manifest.txt"
     if not manifest.exists():
-        return ["cfg/manifest.txt missing"]
-    listed = set()
+        return ["cfg/erel3/manifest.txt missing"]
     errs = []
+    listed = set()
     for lno, raw in enumerate(manifest.read_text().splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
-        parts = [p.strip() for p in line.split("|")]
-        if len(parts) < 2:
-            errs.append(f"manifest.txt:{lno}  malformed (need filename|kind[|prompt]): {raw}")
+        if not re.fullmatch(r"[\w.-]+\.cfg", line):
+            errs.append(f"manifest.txt:{lno}  expected one cfg filename per line: {raw}")
             continue
-        fname, kind = parts[0], parts[1]
-        prompt = parts[2] if len(parts) >= 3 else ""
-        if not fname:
-            errs.append(f"manifest.txt:{lno}  empty filename")
-            continue
-        if kind not in VALID_KINDS:
-            errs.append(f"manifest.txt:{lno}  invalid kind '{kind}' (allowed: always/prompt/extra)")
-        if kind == "prompt" and not prompt:
-            errs.append(f"manifest.txt:{lno}  kind=prompt requires prompt text after second '|'")
-        listed.add(fname)
-    actual = {p.name for p in (ROOT / "cfg").glob("*.cfg") if p.name != "autoexec.cfg"}
+        listed.add(line)
+    actual = {p.name for p in OUR_DIR.glob("*.cfg")}
     for f in sorted(actual - listed):
-        errs.append(f"cfg/{f} exists but is NOT in cfg/manifest.txt — installers will skip it")
+        errs.append(f"cfg/erel3/{f} exists but is NOT in cfg/erel3/manifest.txt — installers will skip it")
     for f in sorted(listed - actual):
-        errs.append(f"cfg/manifest.txt lists {f} but file is missing")
+        errs.append(f"cfg/erel3/manifest.txt lists {f} but file is missing")
+    for p in sorted((ROOT / "cfg").iterdir()):
+        if p.name not in ("autoexec.cfg", "erel3"):
+            errs.append(f"cfg/{p.name} sits at the cfg/ root — only autoexec.cfg belongs there, move it into cfg/erel3/")
+    for lno, raw in enumerate((ROOT / "cfg" / "autoexec.cfg").read_text().splitlines(), 1):
+        m = re.match(r"\s*exec\s+(\S+)", raw)
+        if m and not (ROOT / "cfg" / f"{m.group(1)}.cfg").exists():
+            errs.append(f"cfg/autoexec.cfg:{lno}  exec {m.group(1)} — no cfg/{m.group(1)}.cfg")
     return errs
 
 def main():

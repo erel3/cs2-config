@@ -38,25 +38,28 @@ Uses only `curl.exe` (built into Windows 10+) + batch. No PowerShell needed. Ser
 
 ### Method 3: cmd.exe one-liner (no prompts, installs everything)
 
-Absolute fallback — downloads all files and creates autoexec with all modules:
+Absolute fallback — clears old files, downloads all configs and the repo's `autoexec.cfg` (all modules). Paste line by line:
 ```cmd
-for %f in (base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg) do curl -fL --retry 2 https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/cfg/%f -o "%ProgramFiles(x86)%\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg\%f"
-(echo // === CS2 CONFIG by erel3 === & echo exec base & echo exec binds & echo exec crosshair & echo exec viewmodel & echo exec mouse) > "%ProgramFiles(x86)%\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg\autoexec.cfg"
+set "C=%ProgramFiles(x86)%\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
+for %f in (base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg crosshair_circle.cfg crosshair_dynamic.cfg crosshair_old.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg manifest.txt) do del /q "%C%\%f" 2>nul
+rmdir /s /q "%C%\erel3" 2>nul & mkdir "%C%\erel3"
+for %f in (base.cfg binds.cfg crosshair.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg) do curl -fL --retry 2 https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/cfg/erel3/%f -o "%C%\erel3\%f"
+curl -fL --retry 2 https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/cfg/autoexec.cfg -o "%C%\autoexec.cfg"
 ```
-> **Note:** If Steam is not in `Program Files (x86)`, replace the path. Check Steam → Settings → Storage for the actual path.
+> **Note:** If Steam is not in `Program Files (x86)`, replace the path in the first line. Check Steam → Settings → Storage for the actual path.
 
 ### Method 4: Download ZIP + auto-install
 
 1. Download [github.com/erel3/cs2-config](https://github.com/erel3/cs2-config) → Code → Download ZIP
 2. Extract anywhere
-3. Double-click `install.bat` — finds Steam automatically, copies files, asks which modules to install
+3. Double-click `install.bat` — finds Steam automatically, copies files
 
 No internet needed after download. No PowerShell, no curl.
 
 ### Method 5: Fully manual
 
 1. Download ZIP (same as above)
-2. Copy **everything inside `cfg/`** into `...\Counter-Strike Global Offensive\game\csgo\cfg\` — one folder, all files (`autoexec.cfg` is included, no need to create it by hand)
+2. Copy **everything inside `cfg/`** into `...\Counter-Strike Global Offensive\game\csgo\cfg\` — `autoexec.cfg` plus the `erel3` folder (delete any old `erel3` folder first)
 3. If autoexec doesn't run, add `+exec autoexec` to CS2 launch options
 
 ### macOS (CrossOver)
@@ -65,11 +68,18 @@ No internet needed after download. No PowerShell, no curl.
 bash <(curl -fsL --retry 2 https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/setup-mac.sh)
 ```
 
-All methods ask which optional modules to include (keybinds, crosshair, viewmodel, mouse). Base settings are always installed. Methods 3-4 install everything.
+Every method installs everything: the repo's `cfg/autoexec.cfg` decides what runs at game start. To skip a module, delete its `exec` line there.
+
+## Where Files Go
+
+Only `autoexec.cfg` sits in the game's `cfg/` folder; every other file lives in `cfg/erel3/` and autoexec loads them with `exec erel3/<name>`. The repo's `cfg/` has the same layout.
+
+- **Reinstall = clean install.** The scripts download into `erel3.new`, then replace `erel3/` whole, delete the loose files older versions put straight into `cfg/`, and rewrite `autoexec.cfg`. A config dropped from the repo disappears from the PC on the next run. If any download fails on every mirror, nothing on the PC is touched.
+- **Uninstall:** delete `cfg/erel3/` and `cfg/autoexec.cfg`. Nothing else is ours.
 
 ## What's Changed
 
-### Base (always installed)
+### Base
 
 **Keybinds reset** — `base.cfg` starts with `unbindall` and then restores all **pure CS2 defaults** (from `user_keys_default.vcfg`). This wipes any leftover binds from previous users/sessions. Customizations live only in `binds.cfg`.
 
@@ -85,7 +95,7 @@ All methods ask which optional modules to include (keybinds, crosshair, viewmode
 
 **HUD/Game** — teammate colors, no tutorial hints, no silencer detach, instant grenade lineup reticle, no damage prediction effects, **FPS-only telemetry** (ping/network indicators disabled), hide enemy name under crosshair.
 
-### Keybinds (optional — `binds.cfg`)
+### Keybinds (`binds.cfg`)
 
 Overrides applied on top of the restored defaults.
 
@@ -104,29 +114,29 @@ Overrides applied on top of the restored defaults.
 
 Number keys `1..9` stay default — required for spectator/demo POV switch to player N.
 
-### Crosshair (optional)
+### Crosshair
 
-Static cross, tiny solid plus — length 2 px, thickness 1 px, gap 0, center dot (pixels at 1080p, rescaled by the game at other resolutions) — black (0/0/0), no outline, no recoil follow, full alpha.
+Static cross, tiny solid plus — length 2 px, thickness 1 px, gap 0, center dot (pixels at `cl_crosshair_screen_height 533`: 3x on a 2560x1600 laptop, ~2x on a 1080p club monitor) — black (0/0/0), no outline, no recoil follow, full alpha.
 
 Uses the pixel-unit cvars from the Sep 22 2026 "Rush Hour" crosshair rework (`cl_crosshair_length`, `cl_crosshair_thickness`, `cl_crosshair_gap`, `cl_crosshaircolor_r/g/b/a`). Pre-update cvars (`cl_crosshairsize`, `cl_crosshairgap`, `cl_crosshaircolor`, `cl_crosshairalpha`, ...) and old share codes no longer work. `validate.py` checks every cfg against Valve's live cvar dump (weekly in CI).
 
-**Laptop variant** — `exec crosshair_laptop` in console: the same plus at 3x for a 16" 2560x1600 screen (`cl_crosshair_screen_height 533`). `exec crosshair` switches back. Not auto-execed, since installer prompts default to Y.
+Used to pin 1080 (1x on a 1080p monitor) with a separate 3x laptop variant; the laptop setting also won on the club monitor (where it renders ~2x), so it is now the only crosshair.
 
 Dynamic styles (0/1/5/7) were tried and dropped: they draw real weapon spread, so the gap never closes.
 
-### Viewmodel (optional)
+### Viewmodel
 
 m0NESY preset — FOV 68, offset 2.5/0/-1.5. Max FOV, weapon pushed right and slightly down.
 
-### Mouse (optional)
+### Mouse
 
 Sensitivity **1.00** @ 1600 DPI (eDPI 1600), zoom sensitivity 1.0.
 
 ## Practice Mode
 
 1. **Play → Practice with Bots → Competitive** → pick map → invite friends (optional) → Go
-2. Open console (`~`), type `exec practice`
-3. When done, type `exec practice_off` — resets bot state, cheats, timescale, xray, and unbinds practice keys (otherwise `bot_stop 1` will freeze bots on other maps like aimrush)
+2. Open console (`~`), type `practice` (alias for `exec erel3/practice`)
+3. When done, type `practice_off` — resets bot state, cheats, timescale, xray, and unbinds practice keys (otherwise `bot_stop 1` will freeze bots on other maps like aimrush)
 
 **Competitive sub-mode (NOT Casual).** Casual on Ancient/Shoots loads the **night** variant (Aug 2025+) with different lighting — lineup landmarks shift. Competitive loads the same day build as FACEIT / Premier — lineups transfer 1:1.
 
@@ -154,7 +164,7 @@ Gives you: infinite grenades + full kit on spawn, trajectory preview, auto-respa
 
 **Wallbang drill:** CS2 has no "respawn at death position" cvar. Workaround — seed custom spawn entities at your chosen angles, then let random respawn cycle bots through them (alongside the map's built-in spawns):
 
-1. `exec practice`
+1. `practice`
 2. `F12` → see the current spawn pool (map defaults visible as orange bboxes).
 3. Noclip (`L`) to each hot angle, aim at floor, press `F8` (T) or `F9` (CT) to seed. Each new entity gets `targetname seed_mark` so you can undo later.
 4. `F10` → wipes only your seeds (retry / tweak positions). Map defaults are never touched.
@@ -193,6 +203,6 @@ Not part of the config — set these yourself once in Steam → right-click CS2 
 ## Notes
 
 - **autoexec.cfg** runs automatically on game start. If it doesn't, add `+exec autoexec` to CS2 launch options.
-- Re-run the setup script anytime to update — it overwrites previous files.
+- Re-run the setup script anytime to update — see [Where Files Go](#where-files-go).
 - Video settings sync via Steam Cloud across PCs.
 - Voice push-to-talk: default is `MOUSE4`. If you prefer `MOUSE5` or another key, set it via in-game Settings → Keyboard/Mouse (Steam Cloud syncs it). `unbindall` in base.cfg would wipe any menu-level override, so re-apply after running the setup.

@@ -4,7 +4,9 @@
 # Tries multiple public GitHub mirrors in order — the first one the network
 # allows wins. All are free auto-proxies of the same public repo; no deploy
 # step on our side. jsDelivr can cache ~10 min after each push.
-# File list AND autoexec composition driven by cfg/manifest.txt.
+# File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
+# Everything goes into <game>/cfg/erel3/ except autoexec.cfg, so uninstall =
+# delete that folder + autoexec.cfg.
 # Adding a new cfg = 1 line in manifest, no script edits anywhere.
 
 $hosts = @(
@@ -77,34 +79,35 @@ if (-not $gameCfgDir) {
 }
 Write-Host "Found CS2: $gameCfgDir" -ForegroundColor Green
 
+# Download into a staging folder; the live erel3/ is replaced only once every
+# file arrived, so a blocked network never leaves the PC half-installed.
+$ourDir = "$gameCfgDir\erel3"
+$stageDir = "$gameCfgDir\erel3.new"
+Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
+
 # Download manifest first — drives file list and autoexec
 Write-Host "`nFetching manifest..." -ForegroundColor Cyan
-$manifestPath = "$gameCfgDir\manifest.txt"
-$mh = Fetch-File "cfg/manifest.txt" $manifestPath
+$manifestPath = "$stageDir\manifest.txt"
+$mh = Fetch-File "cfg/erel3/manifest.txt" $manifestPath
 if (-not $mh) {
-    Write-Host "ERROR: cfg/manifest.txt unreachable on every mirror." -ForegroundColor Red
+    Write-Host "ERROR: cfg/erel3/manifest.txt unreachable on every mirror. Nothing changed." -ForegroundColor Red
+    Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
     Read-Host "Press Enter to close"
     return
 }
 
-# Parse manifest into entry objects (skip blanks and #-comments)
-$entries = Get-Content $manifestPath | ForEach-Object {
-    $line = $_.Trim()
-    if (-not $line -or $line.StartsWith("#")) { return $null }
-    $parts = $line -split '\|', 3
-    [PSCustomObject]@{
-        File   = $parts[0].Trim()
-        Kind   = if ($parts.Count -ge 2 -and $parts[1].Trim()) { $parts[1].Trim() } else { "always" }
-        Prompt = if ($parts.Count -ge 3) { $parts[2].Trim() } else { "" }
-    }
-} | Where-Object { $_ }
+# Manifest = one filename per line (skip blanks and #-comments). autoexec.cfg
+# rides along in the staging folder and moves to the cfg/ root after the swap.
+$files = @(Get-Content $manifestPath | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") })
+$downloads = @($files | ForEach-Object { "erel3/$_" }) + "autoexec.cfg"
 
-Write-Host "`nDownloading $($entries.Count) configs to $gameCfgDir" -ForegroundColor Cyan
+Write-Host "`nDownloading $($downloads.Count) configs" -ForegroundColor Cyan
 $failed = 0
 $usedHost = $null
-foreach ($e in $entries) {
-    Write-Host "  $($e.File)..." -NoNewline
-    $h = Fetch-File "cfg/$($e.File)" "$gameCfgDir\$($e.File)"
+foreach ($f in $downloads) {
+    Write-Host "  $f..." -NoNewline
+    $h = Fetch-File "cfg/$f" "$stageDir\$(Split-Path $f -Leaf)"
     if ($h) {
         Write-Host " OK" -ForegroundColor Green
         if (-not $usedHost) { $usedHost = $h }
@@ -117,29 +120,27 @@ if ($usedHost) {
     Write-Host "`nFirst-reachable mirror: $usedHost" -ForegroundColor Cyan
 }
 if ($failed -gt 0) {
-    Write-Host "`n$failed file(s) failed on ALL mirrors — every GitHub proxy was blocked." -ForegroundColor Yellow
+    Write-Host "`n$failed file(s) failed on ALL mirrors — every GitHub proxy was blocked. Nothing changed." -ForegroundColor Red
     Write-Host "Try a mobile hotspot and re-run, or use Method 4 (zip + install.bat) from the README." -ForegroundColor Yellow
+    Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+    Read-Host "Press Enter to close"
+    return
 }
 
-# Build autoexec.cfg from manifest (always = unconditional, prompt = ask, extra = skip)
-Write-Host ""
-$lines = @("// === CS2 CONFIG by erel3 ===")
-foreach ($e in $entries) {
-    $base = [System.IO.Path]::GetFileNameWithoutExtension($e.File)
-    switch ($e.Kind) {
-        "always" { $lines += "exec $base" }
-        "prompt" {
-            $yn = Read-Host "$($e.Prompt) (Y/n)"
-            if ($yn -ne "n") { $lines += "exec $base" }
-        }
-        "extra"  { }
-        default  { $lines += "exec $base" }
-    }
+# Every install starts clean: the old erel3/ goes whole, so a cfg dropped from
+# the repo never lingers. Older versions installed straight into cfg/; those
+# copies go too, so a stale `exec practice` cannot pick them up. Fixed list
+# (every name the old layout ever shipped): it never grows.
+Remove-Item -Path $ourDir -Recurse -Force -ErrorAction SilentlyContinue
+Rename-Item -Path $stageDir -NewName "erel3"
+foreach ($old in @("base.cfg", "binds.cfg", "crosshair.cfg", "crosshair_laptop.cfg", "crosshair_circle.cfg",
+                   "crosshair_dynamic.cfg", "crosshair_old.cfg", "viewmodel.cfg", "mouse.cfg",
+                   "practice.cfg", "practice_off.cfg", "manifest.txt")) {
+    Remove-Item -Path "$gameCfgDir\$old" -ErrorAction SilentlyContinue
 }
-Set-Content -Path "$gameCfgDir\autoexec.cfg" -Value (($lines -join "`n") + "`n") -NoNewline
-
-Write-Host "`nGenerated autoexec.cfg" -ForegroundColor Green
+Move-Item -Path "$ourDir\autoexec.cfg" -Destination "$gameCfgDir\autoexec.cfg" -Force
+Write-Host "Installed to $ourDir + autoexec.cfg" -ForegroundColor Green
 Write-Host "`nDone! Launch CS2 — settings apply automatically." -ForegroundColor Green
 Write-Host "If autoexec doesn't run, add '+exec autoexec' to CS2 launch options." -ForegroundColor Yellow
-Write-Host "For practice mode, type 'exec practice' in console." -ForegroundColor Yellow
+Write-Host "For practice mode, type 'practice' in console ('practice_off' to leave)." -ForegroundColor Yellow
 Write-Host "For video settings, set them manually in-game (see README)." -ForegroundColor Yellow

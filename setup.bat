@@ -4,7 +4,9 @@ title CS2 Config Installer
 
 :: Multiple public GitHub mirrors — tried in order per file, first-reachable wins.
 :: All are free auto-proxies of the public repo; no deploy step on our side.
-:: File list AND autoexec composition driven by cfg/manifest.txt.
+:: File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
+:: Everything goes into <game>\cfg\erel3\ except autoexec.cfg, so uninstall =
+:: delete that folder + autoexec.cfg.
 :: Adding a new cfg = 1 line in manifest, no script edits anywhere.
 set "HOST1=https://cdn.jsdelivr.net/gh/erel3/cs2-config@main"
 set "HOST2=https://cdn.statically.io/gh/erel3/cs2-config@main"
@@ -61,67 +63,76 @@ if not defined CFG (
 )
 echo Found CS2: %CFG%
 
+:: Download into a staging folder; the live erel3\ is replaced only once every
+:: file arrived, so a blocked network never leaves the PC half-installed.
+set "STAGE=%CFG%\erel3.new"
+if exist "%STAGE%" rmdir /s /q "%STAGE%"
+mkdir "%STAGE%"
+
 :: Download manifest first — drives file list and autoexec
 echo.
 echo Fetching manifest...
 set "MANIFEST_OK="
 for %%h in ("!HOST1!" "!HOST2!" "!HOST3!" "!HOST4!") do (
     if not defined MANIFEST_OK (
-        curl -fL --retry 2 "%%~h/cfg/manifest.txt" -o "%CFG%\manifest.txt" >nul 2>&1 && set "MANIFEST_OK=%%~h"
+        curl -fL --retry 2 "%%~h/cfg/erel3/manifest.txt" -o "%STAGE%\manifest.txt" >nul 2>&1 && set "MANIFEST_OK=%%~h"
     )
 )
 if not defined MANIFEST_OK (
-    echo ERROR: cfg/manifest.txt unreachable on every mirror.
+    echo ERROR: cfg/erel3/manifest.txt unreachable on every mirror. Nothing changed.
+    rmdir /s /q "%STAGE%"
     pause
     exit /b 1
 )
 
 echo.
-echo Downloading configs to %CFG%
+echo Downloading configs
 
-:: Pass 1: download every listed file (eol=# skips comments, blanks auto-skip)
+:: Download every listed file (eol=# skips comments, blanks auto-skip), plus
+:: autoexec.cfg, which rides along in staging and moves to cfg\ after the swap
 set "DL_FAIL=0"
-for /f "usebackq eol=# tokens=1,2,3 delims=|" %%a in ("%CFG%\manifest.txt") do (
-    set "OK="
-    for %%h in ("!HOST1!" "!HOST2!" "!HOST3!" "!HOST4!") do (
-        if not defined OK (
-            curl -fL --retry 2 "%%~h/cfg/%%a" -o "%CFG%\%%a" >nul 2>&1 && set "OK=%%~h"
-        )
-    )
-    if defined OK (
-        echo   %%a OK ^(!OK!^)
-    ) else (
-        echo   %%a FAILED on all mirrors
-        set "DL_FAIL=1"
-    )
-)
+for /f "usebackq eol=#" %%a in ("%STAGE%\manifest.txt") do call :fetch "erel3/%%a" "%%a"
+call :fetch "autoexec.cfg" "autoexec.cfg"
 if "%DL_FAIL%"=="1" (
     echo.
-    echo One or more downloads failed on ALL mirrors — every GitHub proxy blocked.
+    echo One or more downloads failed on ALL mirrors — every GitHub proxy blocked. Nothing changed.
     echo Try a mobile hotspot and re-run, or use Method 4 ^(zip + install.bat^) from the README.
+    rmdir /s /q "%STAGE%"
     pause
     exit /b 1
 )
 
-:: Pass 2: build autoexec from manifest (always = unconditional, prompt = ask user, extra = skip)
-echo.
-echo // === CS2 CONFIG by erel3 ===> "%CFG%\autoexec.cfg"
-for /f "usebackq eol=# tokens=1,2,3 delims=|" %%a in ("%CFG%\manifest.txt") do (
-    set "fname=%%a"
-    set "kind=%%b"
-    set "ptext=%%c"
-    set "base=!fname:.cfg=!"
-    if "!kind!"=="always" (
-        echo exec !base!>> "%CFG%\autoexec.cfg"
-    ) else if "!kind!"=="prompt" (
-        set "YN="
-        set /p "YN=!ptext! (Y/n) "
-        if /i not "!YN!"=="n" echo exec !base!>> "%CFG%\autoexec.cfg"
-    )
+:: Every install starts clean: the old erel3\ goes whole, so a cfg dropped from
+:: the repo never lingers. Older versions installed straight into cfg\; those
+:: copies go too, so a stale `exec practice` cannot pick them up. Fixed list
+:: (every name the old layout ever shipped): it never grows.
+if exist "%CFG%\erel3" rmdir /s /q "%CFG%\erel3"
+ren "%STAGE%" erel3
+for %%f in (base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg crosshair_circle.cfg crosshair_dynamic.cfg crosshair_old.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg manifest.txt) do (
+    if exist "%CFG%\%%f" del /q "%CFG%\%%f"
 )
+move /y "%CFG%\erel3\autoexec.cfg" "%CFG%\autoexec.cfg" >nul
+echo Installed to %CFG%\erel3 + autoexec.cfg
 
 echo.
 echo Done! Launch CS2 — settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
-echo For practice mode, type 'exec practice' in console.
+echo For practice mode, type 'practice' in console ('practice_off' to leave).
 pause
+exit /b 0
+
+:: %1 = repo path under cfg/, %2 = file name in staging. First mirror that answers wins.
+:fetch
+set "OK="
+for %%h in ("%HOST1%" "%HOST2%" "%HOST3%" "%HOST4%") do (
+    if not defined OK (
+        curl -fL --retry 2 "%%~h/cfg/%~1" -o "%STAGE%\%~2" >nul 2>&1 && set "OK=%%~h"
+    )
+)
+if defined OK (
+    echo   %~1 OK ^(%OK%^)
+) else (
+    echo   %~1 FAILED on all mirrors
+    set "DL_FAIL=1"
+)
+exit /b 0

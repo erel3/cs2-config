@@ -4,7 +4,9 @@ title CS2 Config Installer (offline)
 
 :: This script installs configs from the same folder it's in.
 :: Download the ZIP, extract, double-click install.bat.
-:: File list AND autoexec composition driven by cfg\manifest.txt.
+:: File list driven by cfg\erel3\manifest.txt; autoexec.cfg is the repo's own.
+:: Everything goes into <game>\cfg\erel3\ except autoexec.cfg, so uninstall =
+:: delete that folder + autoexec.cfg.
 :: Adding a new cfg = 1 line in manifest, no script edits anywhere.
 
 set "HERE=%~dp0"
@@ -56,46 +58,43 @@ if not defined CFG (
 )
 echo Found CS2: %CFG%
 
-if not exist "%HERE%cfg\manifest.txt" (
+set "SRC=%HERE%cfg\erel3"
+if not exist "%SRC%\manifest.txt" (
     echo.
-    echo ERROR: %HERE%cfg\manifest.txt missing. Re-extract the zip.
+    echo ERROR: %SRC%\manifest.txt missing. Re-extract the zip.
     pause
     exit /b 1
 )
 
 echo.
-echo Copying configs to %CFG%
+echo Copying configs to %CFG%\erel3
+
+:: Every install starts clean: the old erel3\ goes whole, so a cfg dropped from
+:: the repo never lingers. Older versions installed straight into cfg\ - those
+:: copies go too, so a stale `exec practice` cannot pick them up. Fixed list
+:: (every name the old layout ever shipped): it never grows.
+if exist "%CFG%\erel3" rmdir /s /q "%CFG%\erel3"
+mkdir "%CFG%\erel3"
+for %%f in (base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg crosshair_circle.cfg crosshair_dynamic.cfg crosshair_old.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg manifest.txt) do (
+    if exist "%CFG%\%%f" del /q "%CFG%\%%f"
+)
 
 :: Copy manifest itself + all listed cfgs (eol=# skips comments)
-copy /y "%HERE%cfg\manifest.txt" "%CFG%\manifest.txt" >nul
-for /f "usebackq eol=# tokens=1,2,3 delims=|" %%a in ("%HERE%cfg\manifest.txt") do (
-    if exist "%HERE%cfg\%%a" (
-        copy /y "%HERE%cfg\%%a" "%CFG%\%%a" >nul
+copy /y "%SRC%\manifest.txt" "%CFG%\erel3\manifest.txt" >nul
+for /f "usebackq eol=#" %%a in ("%SRC%\manifest.txt") do (
+    if exist "%SRC%\%%a" (
+        copy /y "%SRC%\%%a" "%CFG%\erel3\%%a" >nul
         echo   %%a OK
     ) else (
-        echo   %%a MISSING in %HERE%cfg\
+        echo   %%a MISSING in %SRC%
     )
 )
 
-:: Build autoexec from manifest (always = unconditional, prompt = ask, extra = skip)
-echo.
-echo // === CS2 CONFIG by erel3 ===> "%CFG%\autoexec.cfg"
-for /f "usebackq eol=# tokens=1,2,3 delims=|" %%a in ("%HERE%cfg\manifest.txt") do (
-    set "fname=%%a"
-    set "kind=%%b"
-    set "ptext=%%c"
-    set "base=!fname:.cfg=!"
-    if "!kind!"=="always" (
-        echo exec !base!>> "%CFG%\autoexec.cfg"
-    ) else if "!kind!"=="prompt" (
-        set "YN="
-        set /p "YN=!ptext! (Y/n) "
-        if /i not "!YN!"=="n" echo exec !base!>> "%CFG%\autoexec.cfg"
-    )
-)
+copy /y "%HERE%cfg\autoexec.cfg" "%CFG%\autoexec.cfg" >nul
+echo   autoexec.cfg OK
 
 echo.
 echo Done! Launch CS2 — settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
-echo For practice mode, type 'exec practice' in console.
+echo For practice mode, type 'practice' in console ('practice_off' to leave).
 pause

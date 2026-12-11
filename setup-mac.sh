@@ -4,7 +4,9 @@
 #
 # Tries multiple public GitHub mirrors in order per file — first-reachable wins.
 # All free auto-proxies of the public repo; no deploy step on our side.
-# File list AND autoexec composition are driven by cfg/manifest.txt.
+# File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
+# Everything goes into <game>/cfg/erel3/ except autoexec.cfg, so uninstall =
+# delete that folder + autoexec.cfg.
 # Adding a new cfg = 1 line in manifest, no script edits anywhere.
 
 HOSTS=(
@@ -34,31 +36,39 @@ if [ ! -d "$GAME_CFG_DIR" ]; then
     exit 1
 fi
 
+# Download into a staging folder; the live erel3/ is replaced only once every
+# file arrived, so a blocked network never leaves the game half-installed.
+OUR_DIR="$GAME_CFG_DIR/erel3"
+STAGE="$GAME_CFG_DIR/erel3.new"
+rm -rf "$STAGE"
+mkdir -p "$STAGE"
+
 # Download manifest first — drives the file list AND autoexec composition
-MANIFEST="$GAME_CFG_DIR/manifest.txt"
+MANIFEST="$STAGE/manifest.txt"
 echo ""
 echo "Fetching manifest..."
-if ! fetch "cfg/manifest.txt" "$MANIFEST" >/dev/null; then
-    echo "ERROR: cfg/manifest.txt unreachable on every mirror."
+if ! fetch "cfg/erel3/manifest.txt" "$MANIFEST" >/dev/null; then
+    echo "ERROR: cfg/erel3/manifest.txt unreachable on every mirror. Nothing changed."
+    rm -rf "$STAGE"
     exit 1
 fi
 
-# Parse manifest into parallel arrays (bash 3.2 compatible)
-NAMES=(); KINDS=(); PROMPTS=()
-while IFS='|' read -r fname kind prompt || [ -n "$fname" ]; do
+# Manifest = one filename per line (bash 3.2 compatible). autoexec.cfg rides
+# along in staging and moves to the cfg/ root after the swap.
+DOWNLOADS=()
+while read -r fname || [ -n "$fname" ]; do
     case "$fname" in ''|\#*) continue ;; esac
-    NAMES+=("$fname")
-    KINDS+=("${kind:-always}")
-    PROMPTS+=("$prompt")
+    DOWNLOADS+=("erel3/$fname")
 done < "$MANIFEST"
+DOWNLOADS+=("autoexec.cfg")
 
 echo ""
-echo "Downloading ${#NAMES[@]} configs to $GAME_CFG_DIR"
+echo "Downloading ${#DOWNLOADS[@]} configs"
 USED=""
 FAILED=0
-for file in "${NAMES[@]}"; do
+for file in "${DOWNLOADS[@]}"; do
     printf "  %s..." "$file"
-    if h=$(fetch "cfg/$file" "$GAME_CFG_DIR/$file"); then
+    if h=$(fetch "cfg/$file" "$STAGE/${file##*/}"); then
         echo " OK"
         [ -z "$USED" ] && USED="$h"
     else
@@ -69,36 +79,27 @@ done
 [ -n "$USED" ] && echo "First-reachable mirror: $USED"
 if [ "$FAILED" -gt 0 ]; then
     echo ""
-    echo "$FAILED file(s) failed on ALL mirrors — every GitHub proxy blocked."
+    echo "$FAILED file(s) failed on ALL mirrors — every GitHub proxy blocked. Nothing changed."
     echo "Try a different network, or download the ZIP and run install.bat offline."
+    rm -rf "$STAGE"
+    exit 1
 fi
 
-# Build autoexec.cfg: iterate manifest entries in order, emit `exec NAME` per kind
-echo ""
-AUTOEXEC="$GAME_CFG_DIR/autoexec.cfg"
-echo "// === CS2 CONFIG by erel3 ===" > "$AUTOEXEC"
-i=0
-while [ $i -lt ${#NAMES[@]} ]; do
-    fname=${NAMES[$i]}
-    kind=${KINDS[$i]}
-    prompt=${PROMPTS[$i]}
-    base=${fname%.cfg}
-    case "$kind" in
-        always)
-            echo "exec $base" >> "$AUTOEXEC" ;;
-        prompt)
-            read -p "$prompt (Y/n) " yn
-            [ "$yn" != "n" ] && echo "exec $base" >> "$AUTOEXEC" ;;
-        extra)
-            : ;;
-    esac
-    i=$((i + 1))
+# Every install starts clean: the old erel3/ goes whole, so a cfg dropped from
+# the repo never lingers. Older versions installed straight into cfg/; those
+# copies go too, so a stale `exec practice` cannot pick them up. Fixed list
+# (every name the old layout ever shipped): it never grows.
+rm -rf "$OUR_DIR"
+mv "$STAGE" "$OUR_DIR"
+for old in base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg crosshair_circle.cfg \
+           crosshair_dynamic.cfg crosshair_old.cfg viewmodel.cfg mouse.cfg \
+           practice.cfg practice_off.cfg manifest.txt; do
+    rm -f "$GAME_CFG_DIR/$old"
 done
-
-echo ""
-echo "Generated autoexec.cfg"
+mv "$OUR_DIR/autoexec.cfg" "$GAME_CFG_DIR/autoexec.cfg"
+echo "Installed to $OUR_DIR + autoexec.cfg"
 echo ""
 echo "Done! Launch CS2 — settings apply automatically."
 echo "If autoexec doesn't run, add '+exec autoexec' to CS2 launch options."
-echo "For practice mode, type 'exec practice' in console."
+echo "For practice mode, type 'practice' in console ('practice_off' to leave)."
 echo "For video settings, set them manually in-game (see README)."

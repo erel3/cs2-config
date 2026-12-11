@@ -4,13 +4,13 @@ on:
   push:
     paths:
       - "**/*.cfg"
-      - "cfg/manifest.txt"
+      - "cfg/erel3/manifest.txt"
       - "validate.py"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
       - "**/*.cfg"
-      - "cfg/manifest.txt"
+      - "cfg/erel3/manifest.txt"
       - "validate.py"
   schedule:
     - cron: "0 6 * * 1"   # weekly: catch Valve renaming/removing cvars before a match does
