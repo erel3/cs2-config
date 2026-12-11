@@ -41,9 +41,13 @@ set "CFG="
 if exist "%STEAM%\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg" (
     set "CFG=%STEAM%\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
 )
+:: libraryfolders.vdf lines read <tabs>"path"<tabs>"D:\\SteamLibrary": tokens=1* puts the quoted
+:: path in the second variable whole (spaces included) and the tilde strips its quotes. Never put
+:: a quote in delims:
+:: cmd cannot parse that inside a ( ) block, and the whole block fails even when skipped.
 if not defined CFG if exist "%STEAM%\steamapps\libraryfolders.vdf" (
-    for /f "usebackq tokens=4 delims=^"" %%L in (`findstr /c:"\"path\"" "%STEAM%\steamapps\libraryfolders.vdf"`) do (
-        set "LIB=%%L"
+    for /f "usebackq tokens=1*" %%K in (`findstr /c:"\"path\"" "%STEAM%\steamapps\libraryfolders.vdf"`) do (
+        set "LIB=%%~L"
         set "LIB=!LIB:\\=\!"
         if exist "!LIB!\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg" (
             if not defined CFG set "CFG=!LIB!\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"

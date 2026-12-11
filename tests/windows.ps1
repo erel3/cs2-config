@@ -10,13 +10,17 @@
 # Each case starts from a "previous install": the loose files older versions
 # left in cfg/, a stale file inside erel3/, an old autoexec and one of Valve's
 # own cfgs. Success must replace all of ours and keep Valve's; a failed
-# download must leave every byte where it was.
+# download must leave every byte where it was. Every installer also runs with
+# CS2 in a second Steam library (path with spaces, found via libraryfolders.vdf),
+# the lookup club PCs with a games drive go through.
 
 $ErrorActionPreference = "Stop"
 $repo  = Split-Path $PSScriptRoot -Parent
 $work  = Join-Path ([IO.Path]::GetTempPath()) "cs2cfg-test"
 $steam = Join-Path $work "steam"
-$cfg   = Join-Path $steam "steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
+$lib2  = Join-Path $work "Steam Library 2"
+$game  = "steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
+$cfg   = $null    # set per case by Reset-Game
 $live  = "http://127.0.0.1:8765"
 $dead  = "http://127.0.0.1:9"      # nothing listens: every download fails
 $script:failures = 0
@@ -26,8 +30,19 @@ function Check($ok, $what) {
     else     { Write-Host "    FAIL  $what" -ForegroundColor Red; $script:failures++ }
 }
 
-function Reset-Game {
-    Remove-Item $cfg -Recurse -Force -ErrorAction SilentlyContinue
+# A previous install, with CS2 in the main Steam folder or, with -Library, only
+# in a second library that libraryfolders.vdf points to (backslashes doubled,
+# as Steam writes them).
+function Reset-Game([switch]$Library) {
+    Remove-Item $steam, $lib2 -Recurse -Force -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force -Path "$steam\steamapps" | Out-Null
+    if ($Library) {
+        $script:cfg = Join-Path $lib2 $game
+        $paths = ($steam, $lib2 | ForEach-Object { "`t`t`"path`"`t`t`"$($_ -replace '\\', '\\')`"" }) -join "`n"
+        Set-Content "$steam\steamapps\libraryfolders.vdf" "`"libraryfolders`"`n{`n$paths`n}"
+    } else {
+        $script:cfg = Join-Path $steam $game
+    }
     New-Item -ItemType Directory -Force -Path "$cfg\erel3" | Out-Null
     foreach ($f in "base.cfg", "crosshair_laptop.cfg", "practice.cfg", "manifest.txt", "gamemode_competitive.cfg") {
         Set-Content "$cfg\$f" "old"
@@ -36,12 +51,16 @@ function Reset-Game {
     Set-Content "$cfg\autoexec.cfg" "old"
 }
 
+function Same($installed, $original) {
+    (Test-Path $installed) -and (Get-FileHash $installed).Hash -eq (Get-FileHash $original).Hash
+}
+
 function Assert-Installed {
     $files = Get-Content "$repo\cfg\erel3\manifest.txt" | Where-Object { $_.Trim() -and -not $_.StartsWith("#") }
     foreach ($f in @($files) + "manifest.txt") {
-        Check ((Get-FileHash "$cfg\erel3\$f").Hash -eq (Get-FileHash "$repo\cfg\erel3\$f").Hash) "erel3\$f matches the repo"
+        Check (Same "$cfg\erel3\$f" "$repo\cfg\erel3\$f") "erel3\$f matches the repo"
     }
-    Check ((Get-FileHash "$cfg\autoexec.cfg").Hash -eq (Get-FileHash "$repo\cfg\autoexec.cfg").Hash) "autoexec.cfg matches the repo"
+    Check (Same "$cfg\autoexec.cfg" "$repo\cfg\autoexec.cfg") "autoexec.cfg matches the repo"
     Check (-not (Test-Path "$cfg\erel3\removed.cfg")) "stale erel3\removed.cfg is gone"
     foreach ($f in "base.cfg", "crosshair_laptop.cfg", "practice.cfg", "manifest.txt") {
         Check (-not (Test-Path "$cfg\$f")) "old loose $f is gone"
@@ -76,7 +95,7 @@ function Run-Ps1($path) {
 function Run-Bat($path) { cmd.exe /c "`"$path`" < NUL" | Out-Host }
 
 Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force -Path "$steam\steamapps" | Out-Null
+New-Item -ItemType Directory -Force -Path $work | Out-Null
 New-Item -Path "HKLM:\SOFTWARE\Valve\Steam" -Force | Out-Null
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Valve\Steam" -Name InstallPath -Value $steam
 
@@ -86,17 +105,27 @@ try {
         try { Invoke-WebRequest "$live/cfg/autoexec.cfg" -UseBasicParsing | Out-Null; break } catch { Start-Sleep -Milliseconds 200 }
     }
 
+    $runs = @{
+        "setup.ps1 online"         = { Run-Ps1 (Patched "setup.ps1" $live) }
+        "setup.ps1 mirrors down"   = { Run-Ps1 (Patched "setup.ps1" $dead) }
+        "setup.bat online"         = { Run-Bat (Patched "setup.bat" $live) }
+        "setup.bat mirrors down"   = { Run-Bat (Patched "setup.bat" $dead) }
+        "install.bat from the zip" = { Run-Bat "$repo\install.bat" }
+    }
     $cases = @(
-        @{ Name = "setup.ps1 online";        Run = { Run-Ps1 (Patched "setup.ps1" $live) }; Expect = "installed" },
-        @{ Name = "setup.ps1 mirrors down";  Run = { Run-Ps1 (Patched "setup.ps1" $dead) }; Expect = "untouched" },
-        @{ Name = "setup.bat online";        Run = { Run-Bat (Patched "setup.bat" $live) }; Expect = "installed" },
-        @{ Name = "setup.bat mirrors down";  Run = { Run-Bat (Patched "setup.bat" $dead) }; Expect = "untouched" },
-        @{ Name = "install.bat from the zip"; Run = { Run-Bat "$repo\install.bat" };         Expect = "installed" }
+        @{ Run = "setup.ps1 online";         Library = $false; Expect = "installed" },
+        @{ Run = "setup.ps1 online";         Library = $true;  Expect = "installed" },
+        @{ Run = "setup.ps1 mirrors down";   Library = $false; Expect = "untouched" },
+        @{ Run = "setup.bat online";         Library = $false; Expect = "installed" },
+        @{ Run = "setup.bat online";         Library = $true;  Expect = "installed" },
+        @{ Run = "setup.bat mirrors down";   Library = $false; Expect = "untouched" },
+        @{ Run = "install.bat from the zip"; Library = $false; Expect = "installed" },
+        @{ Run = "install.bat from the zip"; Library = $true;  Expect = "installed" }
     )
     foreach ($c in $cases) {
-        Write-Host "`n=== $($c.Name)" -ForegroundColor Cyan
-        Reset-Game
-        & $c.Run
+        Write-Host "`n=== $($c.Run)$(if ($c.Library) { ', CS2 in a second library' })" -ForegroundColor Cyan
+        Reset-Game -Library:$c.Library
+        & $runs[$c.Run]
         Write-Host "  checks:"
         if ($c.Expect -eq "installed") { Assert-Installed } else { Assert-Untouched }
     }

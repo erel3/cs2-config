@@ -44,10 +44,13 @@ set "CFG="
 if exist "%STEAM%\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg" (
     set "CFG=%STEAM%\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
 )
-:: Parse libraryfolders.vdf - tokens=4 splits on quotes: ""path"<tabs>"PATH_HERE"" -> token 4 = PATH_HERE
+:: libraryfolders.vdf lines read <tabs>"path"<tabs>"D:\\SteamLibrary": tokens=1* puts the quoted
+:: path in the second variable whole (spaces included) and the tilde strips its quotes. Never put
+:: a quote in delims:
+:: cmd cannot parse that inside a ( ) block, and the whole block fails even when skipped.
 if not defined CFG if exist "%STEAM%\steamapps\libraryfolders.vdf" (
-    for /f "usebackq tokens=4 delims=^"" %%L in (`findstr /c:"\"path\"" "%STEAM%\steamapps\libraryfolders.vdf"`) do (
-        set "LIB=%%L"
+    for /f "usebackq tokens=1*" %%K in (`findstr /c:"\"path\"" "%STEAM%\steamapps\libraryfolders.vdf"`) do (
+        set "LIB=%%~L"
         set "LIB=!LIB:\\=\!"
         if exist "!LIB!\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg" (
             if not defined CFG set "CFG=!LIB!\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
@@ -123,7 +126,7 @@ echo For practice mode, type 'practice' in console ('practice_off' to leave).
 pause
 exit /b 0
 
-:: %1 = repo path under cfg/, %2 = file name in staging. First mirror that answers wins.
+:: call :fetch <path under cfg/> <file name in staging>. First mirror that answers wins.
 :fetch
 set "OK="
 for %%h in ("%HOST1%" "%HOST2%" "%HOST3%" "%HOST4%") do (
