@@ -44,7 +44,10 @@ jobs:
 
   # Installers run against a fake Steam install, mirrors swapped for this
   # commit's files. A failure here emails whoever pushed (GitHub default).
+  # Not on the weekly schedule: only a push changes the installers, and that
+  # weekly run is for Valve renaming cvars (cfg-lint).
   installers-windows:
+    if: github.event_name != 'schedule'
     runs-on: windows-latest
     steps:
       # club PCs download the LF files GitHub serves; test those bytes, not a CRLF checkout
@@ -55,6 +58,7 @@ jobs:
         run: ./tests/windows.ps1
 
   installers-mac:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
