@@ -195,14 +195,16 @@ Not scripted — set once in Settings → Video, syncs via Steam Cloud.
 Not part of the config — set these yourself once in Steam → right-click CS2 → Properties → Launch Options:
 
 ```
--tickrate 128 -high -nojoy -language english
++exec autoexec -nojoy -language english
 ```
 
-`-tickrate 128` forces 128 tick on local practice servers (MM/Faceit set server-side — this flag only affects offline bots). `-high` sets process priority. `-nojoy` skips controller init (faster startup). `-language english` forces English UI (useful in PC clubs with foreign Steam accounts). Syncs via Steam account.
+`+exec autoexec` loads the config at startup even where CS2 skips autoexec.cfg on its own (if it doesn't skip it, the second run is harmless). `-nojoy` skips controller init (faster startup). `-language english` forces English UI (useful in PC clubs with foreign Steam accounts). Syncs via Steam account.
+
+Dropped: `-tickrate 128` (CS2 has no tickrate setting; sub-tick servers ignore it) and `-high` (no measurable gain, and reported to cause trouble on some PCs).
 
 ## Notes
 
-- **autoexec.cfg** runs automatically on game start. If it doesn't, add `+exec autoexec` to CS2 launch options.
+- **autoexec.cfg** runs at game start; `+exec autoexec` in [Launch Options](#launch-options-manual) makes sure of it.
 - Re-run the setup script anytime to update — see [Where Files Go](#where-files-go).
 - Video settings sync via Steam Cloud across PCs.
 - Voice push-to-talk: default is `MOUSE4`. If you prefer `MOUSE5` or another key, set it via in-game Settings → Keyboard/Mouse (Steam Cloud syncs it). `unbindall` in base.cfg would wipe any menu-level override, so re-apply after running the setup.
