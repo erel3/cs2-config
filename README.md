@@ -8,6 +8,10 @@ Not part of the config — install by hand at a club PC:
 
 - **ExitLag**: [go.erel3.me/exitlag](https://go.erel3.me/exitlag) downloads the Windows installer.
 - **Faceplate** (FACEIT stats in the match room, auto-accept): [Chrome Web Store](https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh), unlisted. Open it, press "Add to Chrome".
+  Until the store approves it (the link 404s), install the zip by hand:
+  1. Download [go.erel3.me/faceplate](https://go.erel3.me/faceplate) and extract it to a folder.
+  2. Open `chrome://extensions`, switch on **Developer mode** (top right).
+  3. **Load unpacked** and pick the extracted folder (the one holding `manifest.json`).
 
 ## Quick Setup (Windows — pick whichever works)
 
