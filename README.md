@@ -2,6 +2,13 @@
 
 Portable CS2 configuration for quick setup at computer clubs.
 
+## Club PC Extras (manual)
+
+Not part of the config — install by hand at a club PC:
+
+- **ExitLag**: [go.erel3.me/exitlag](https://go.erel3.me/exitlag) downloads the Windows installer.
+- **Faceplate** (FACEIT stats in the match room, auto-accept): [Chrome Web Store](https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh), unlisted. Open it, press "Add to Chrome".
+
 ## Quick Setup (Windows — pick whichever works)
 
 Try methods top to bottom. If one fails, move to the next.
