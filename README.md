@@ -2,16 +2,16 @@
 
 Portable CS2 configuration for quick setup at computer clubs.
 
-## Club PC Extras (manual)
+## Club PC Extras
 
-Not part of the config — install by hand at a club PC:
+The Windows installers (Methods 1, 2 and 4) finish by setting these up, each skipped when it is already there:
 
-- **ExitLag**: [go.erel3.me/exitlag](https://go.erel3.me/exitlag) downloads the Windows installer.
-- **Faceplate** (FACEIT stats in the match room, auto-accept): [Chrome Web Store](https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh), unlisted. Open it, press "Add to Chrome".
-  Until the store approves it (the link 404s), install the zip by hand:
-  1. Download [go.erel3.me/faceplate](https://go.erel3.me/faceplate) and extract it to a folder.
-  2. Open `chrome://extensions`, switch on **Developer mode** (top right).
-  3. **Load unpacked** and pick the extracted folder (the one holding `manifest.json`).
+- **ExitLag**: downloads [go.erel3.me/exitlag](https://go.erel3.me/exitlag) and starts the installer. The link always points at the latest drop, so a new ExitLag version needs no change here.
+- **Faceplate** (FACEIT stats in the match room, auto-accept): opens its [Chrome Web Store](https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh) page (unlisted) in Chrome; press "Add to Chrome".
+
+The links above are the fallback when an installer cannot run.
+
+**Mouse software** (G HUB for the club's Logitech): 3200 DPI, 8000 Hz polling.
 
 ## Quick Setup (Windows — pick whichever works)
 
@@ -141,7 +141,7 @@ m0NESY preset — FOV 68, offset 2.5/0/-1.5. Max FOV, weapon pushed right and sl
 
 ### Mouse
 
-Sensitivity **1.00** @ 1600 DPI (eDPI 1600), zoom sensitivity 1.0.
+Sensitivity **1.00** @ 3200 DPI (eDPI 3200), zoom sensitivity 1.0.
 
 ## Practice Mode
 

@@ -13,6 +13,10 @@
 # download must leave every byte where it was. Every installer also runs with
 # CS2 in a second Steam library (path with spaces, found via libraryfolders.vdf),
 # the lookup club PCs with a games drive go through.
+#
+# ExitLag and Faceplate are faked as already installed (an uninstall entry, an
+# extension folder), so the extras must say so and start nothing: the download
+# path would pull 60 MB and launch an installer on the runner.
 
 $ErrorActionPreference = "Stop"
 $repo  = Split-Path $PSScriptRoot -Parent
@@ -88,16 +92,27 @@ function Patched($name, $url) {
 }
 
 # setup.ps1 the way the README runs it: text piped into iex under Windows PowerShell 5.1.
+# Both print what the installer printed and return it, for the extras checks.
 function Run-Ps1($path) {
-    powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "Get-Content -Raw -Encoding UTF8 '$path' | Invoke-Expression" | Out-Host
+    $out = powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "Get-Content -Raw -Encoding UTF8 '$path' | Invoke-Expression" 2>&1 | Out-String
+    Write-Host $out
+    $out
 }
 # stdin from NUL so every `pause` returns at once.
-function Run-Bat($path) { cmd.exe /c "`"$path`" < NUL" | Out-Host }
+function Run-Bat($path) {
+    $out = cmd.exe /c "`"$path`" < NUL" 2>&1 | Out-String
+    Write-Host $out
+    $out
+}
 
 Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 New-Item -Path "HKLM:\SOFTWARE\Valve\Steam" -Force | Out-Null
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Valve\Steam" -Name InstallPath -Value $steam
+$fakeExitLag = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ExitLag-ci"
+New-Item -Path $fakeExitLag -Force | Out-Null
+Set-ItemProperty -Path $fakeExitLag -Name DisplayName -Value "ExitLag"
+New-Item -ItemType Directory -Force -Path "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Extensions\fjkapngckegjppadponpdjpcjheemedh" | Out-Null
 
 $server = Start-Process python -ArgumentList "-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", $repo -PassThru -WindowStyle Hidden
 try {
@@ -125,9 +140,13 @@ try {
     foreach ($c in $cases) {
         Write-Host "`n=== $($c.Run)$(if ($c.Library) { ', CS2 in a second library' })" -ForegroundColor Cyan
         Reset-Game -Library:$c.Library
-        & $runs[$c.Run]
+        $out = & $runs[$c.Run]
         Write-Host "  checks:"
-        if ($c.Expect -eq "installed") { Assert-Installed } else { Assert-Untouched }
+        if ($c.Expect -eq "installed") {
+            Assert-Installed
+            Check ($out -match "ExitLag already installed") "extras: installed ExitLag is skipped"
+            Check ($out -match "Faceplate already in Chrome") "extras: installed Faceplate is skipped"
+        } else { Assert-Untouched }
     }
 } finally {
     Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue

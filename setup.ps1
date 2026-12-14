@@ -140,6 +140,30 @@ foreach ($old in @("base.cfg", "binds.cfg", "crosshair.cfg", "crosshair_laptop.c
 }
 Move-Item -Path "$ourDir\autoexec.cfg" -Destination "$gameCfgDir\autoexec.cfg" -Force
 Write-Host "Installed to $ourDir + autoexec.cfg" -ForegroundColor Green
+
+# Club PC extras: ExitLag's installer and Faceplate's store page, each skipped
+# when it is already there. go.erel3.me/exitlag always points at the latest
+# installer the owner dropped, so a new ExitLag version needs no edit here.
+$uninstall = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*",
+             "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*",
+             "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*"
+if (Get-ItemProperty $uninstall -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like "ExitLag*" }) {
+    Write-Host "`nExitLag already installed" -ForegroundColor Green
+} else {
+    Write-Host "`nDownloading ExitLag..." -ForegroundColor Cyan
+    $exitlag = "$env:TEMP\SetupExitLag.exe"
+    # curl.exe, not Invoke-WebRequest: its progress bar makes a 60 MB download crawl in PowerShell 5.1
+    curl.exe -fL --progress-bar "https://go.erel3.me/exitlag" -o $exitlag
+    if ($LASTEXITCODE -eq 0) { Start-Process $exitlag }
+    else { Write-Host "ExitLag download failed: open https://go.erel3.me/exitlag in the browser" -ForegroundColor Yellow }
+}
+$faceplate = "https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh"
+if (Test-Path "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Extensions\fjkapngckegjppadponpdjpcjheemedh") {
+    Write-Host "Faceplate already in Chrome" -ForegroundColor Green
+} else {
+    Write-Host "Opening Faceplate in Chrome Web Store: press 'Add to Chrome'" -ForegroundColor Cyan
+    try { Start-Process chrome $faceplate -ErrorAction Stop } catch { Start-Process $faceplate }
+}
 Write-Host "`nDone! Launch CS2 — settings apply automatically." -ForegroundColor Green
 Write-Host "If autoexec doesn't run, add '+exec autoexec' to CS2 launch options." -ForegroundColor Yellow
 Write-Host "For practice mode, type 'practice' in console ('practice_off' to leave)." -ForegroundColor Yellow

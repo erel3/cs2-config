@@ -98,9 +98,39 @@ for /f "usebackq eol=#" %%a in ("%SRC%\manifest.txt") do (
 
 copy /y "%HERE%cfg\autoexec.cfg" "%CFG%\autoexec.cfg" >nul
 echo   autoexec.cfg OK
+call :extras
 
 echo.
 echo Done! Launch CS2 - settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
 echo For practice mode, type 'practice' in console ('practice_off' to leave).
 pause
+exit /b 0
+
+:: Club PC extras: ExitLag's installer and Faceplate's store page, each skipped
+:: when it is already there. go.erel3.me/exitlag always points at the latest
+:: installer the owner dropped, so a new ExitLag version needs no edit here.
+:: Detection pipes through findstr instead of trusting reg's exit code.
+:extras
+set "HAVE="
+for %%k in ("HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall" "HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall" "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall") do (
+    reg query %%k /s /f "ExitLag" /d 2>nul | findstr /i "ExitLag" >nul && set "HAVE=1"
+)
+echo.
+if defined HAVE (
+    echo ExitLag already installed
+) else (
+    echo Downloading ExitLag...
+    curl -fL --progress-bar "https://go.erel3.me/exitlag" -o "%TEMP%\SetupExitLag.exe" && start "" "%TEMP%\SetupExitLag.exe" || echo ExitLag download failed: open https://go.erel3.me/exitlag in the browser
+)
+set "FACEPLATE=https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh"
+if exist "%LOCALAPPDATA%\Google\Chrome\User Data\Default\Extensions\fjkapngckegjppadponpdjpcjheemedh" (
+    echo Faceplate already in Chrome
+    exit /b 0
+)
+echo Opening Faceplate in Chrome Web Store: press "Add to Chrome"
+set "CHROME="
+reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe" >nul 2>&1 && set "CHROME=1"
+reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe" >nul 2>&1 && set "CHROME=1"
+if defined CHROME (start "" chrome "%FACEPLATE%") else (start "" "%FACEPLATE%")
+exit /b 0
