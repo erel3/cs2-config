@@ -1,0 +1,1992 @@
+{
+	"persistentCrosshair": {
+		"crosshairImage": {
+			"drawing": "<svg width=\"1324\" height=\"1324\" viewBox=\"-662 -662 1324 1324\" style=\"display: block;\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><filter id=\"dotBlur-0\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-0\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-0\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-1\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-1\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-1\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-2\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-2\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-2\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-3\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-3\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-3\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-4\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-4\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-4\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-5\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-5\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-5\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-6\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-6\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-6\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-7\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-7\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-7\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-8\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-8\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-8\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-9\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-9\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-9\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-10\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-10\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-10\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-11\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-11\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-11\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-12\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-12\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-12\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-13\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-13\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-13\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-14\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-14\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-14\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-15\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-15\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-15\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-16\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-16\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-16\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-17\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-17\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-17\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-18\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-18\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-18\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-19\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-19\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-19\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-20\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-20\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-20\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-21\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-21\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-21\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-22\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-22\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-22\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-23\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-23\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-23\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-24\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-24\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-24\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-25\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-25\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-25\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-26\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-26\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-26\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-27\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-27\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-27\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"dotBlur-28\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"linesBlur-28\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><filter id=\"outlineBlur-28\" x=\"-250%\" y=\"-250%\" width=\"500%\" height=\"500%\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"0\" /></filter><g data-layer-index=\"0\"><g id=\"group-new-0\" transform=\"translate(0, -10) scale(1)\"  ><g id=\"crosshairOutline-new-0\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-0\"  filter=\"url(#outlineBlur-0)\" ></g><g id=\"dot-new-0\"  filter=\"url(#dotBlur-0)\" ><circle id=\"dot-new-0\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFCB00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-0)\" /></g><g id=\"crosshair-new-0\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"1\"><g id=\"group-new-1\" transform=\"translate(0, -20) scale(1)\"  ><g id=\"crosshairOutline-new-1\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-1\"  filter=\"url(#outlineBlur-1)\" ></g><g id=\"dot-new-1\"  filter=\"url(#dotBlur-1)\" ><circle id=\"dot-new-1\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFCB00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-1)\" /></g><g id=\"crosshair-new-1\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"2\"><g id=\"group-new-2\" transform=\"translate(1, -32) scale(1)\"  ><g id=\"crosshairOutline-new-2\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-2\"  filter=\"url(#outlineBlur-2)\" ></g><g id=\"dot-new-2\"  filter=\"url(#dotBlur-2)\" ><circle id=\"dot-new-2\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFBC00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-2)\" /></g><g id=\"crosshair-new-2\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"3\"><g id=\"group-new-3\" transform=\"translate(-3, -42) scale(1)\"  ><g id=\"crosshairOutline-new-3\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-3\"  filter=\"url(#outlineBlur-3)\" ></g><g id=\"dot-new-3\"  filter=\"url(#dotBlur-3)\" ><circle id=\"dot-new-3\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFAD00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-3)\" /></g><g id=\"crosshair-new-3\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"4\"><g id=\"group-new-4\" transform=\"translate(-6, -53) scale(1)\"  ><g id=\"crosshairOutline-new-4\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-4\"  filter=\"url(#outlineBlur-4)\" ></g><g id=\"dot-new-4\"  filter=\"url(#dotBlur-4)\" ><circle id=\"dot-new-4\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFAE00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-4)\" /></g><g id=\"crosshair-new-4\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"5\"><g id=\"group-new-5\" transform=\"translate(-11, -60) scale(1)\"  ><g id=\"crosshairOutline-new-5\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-5\"  filter=\"url(#outlineBlur-5)\" ></g><g id=\"dot-new-5\"  filter=\"url(#dotBlur-5)\" ><circle id=\"dot-new-5\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF9F00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-5)\" /></g><g id=\"crosshair-new-5\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"6\"><g id=\"group-new-6\" transform=\"translate(-5, -64) scale(1)\"  ><g id=\"crosshairOutline-new-6\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-6\"  filter=\"url(#outlineBlur-6)\" ></g><g id=\"dot-new-6\"  filter=\"url(#dotBlur-6)\" ><circle id=\"dot-new-6\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFAF00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-6)\" /></g><g id=\"crosshair-new-6\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"7\"><g id=\"group-new-7\" transform=\"translate(9, -64) scale(1)\"  ><g id=\"crosshairOutline-new-7\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-7\"  filter=\"url(#outlineBlur-7)\" ></g><g id=\"dot-new-7\"  filter=\"url(#dotBlur-7)\" ><circle id=\"dot-new-7\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFAE00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-7)\" /></g><g id=\"crosshair-new-7\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"8\"><g id=\"group-new-8\" transform=\"translate(17, -65) scale(1)\"  ><g id=\"crosshairOutline-new-8\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-8\"  filter=\"url(#outlineBlur-8)\" ></g><g id=\"dot-new-8\"  filter=\"url(#dotBlur-8)\" ><circle id=\"dot-new-8\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFBC00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-8)\" /></g><g id=\"crosshair-new-8\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"9\"><g id=\"group-new-9\" transform=\"translate(22, -67) scale(1)\"  ><g id=\"crosshairOutline-new-9\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-9\"  filter=\"url(#outlineBlur-9)\" ></g><g id=\"dot-new-9\"  filter=\"url(#dotBlur-9)\" ><circle id=\"dot-new-9\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FFBC00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-9)\" /></g><g id=\"crosshair-new-9\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"10\"><g id=\"group-new-10\" transform=\"translate(27, -67) scale(1)\"  ><g id=\"crosshairOutline-new-10\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-10\"  filter=\"url(#outlineBlur-10)\" ></g><g id=\"dot-new-10\"  filter=\"url(#dotBlur-10)\" ><circle id=\"dot-new-10\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF9000\" fill-opacity=\"1\"    filter=\"url(#dotBlur-10)\" /></g><g id=\"crosshair-new-10\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"11\"><g id=\"group-new-11\" transform=\"translate(32, -64) scale(1)\"  ><g id=\"crosshairOutline-new-11\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-11\"  filter=\"url(#outlineBlur-11)\" ></g><g id=\"dot-new-11\"  filter=\"url(#dotBlur-11)\" ><circle id=\"dot-new-11\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF9F00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-11)\" /></g><g id=\"crosshair-new-11\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"12\"><g id=\"group-new-12\" transform=\"translate(31, -69) scale(1)\"  ><g id=\"crosshairOutline-new-12\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-12\"  filter=\"url(#outlineBlur-12)\" ></g><g id=\"dot-new-12\"  filter=\"url(#dotBlur-12)\" ><circle id=\"dot-new-12\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF9F00\" fill-opacity=\"1\"    filter=\"url(#dotBlur-12)\" /></g><g id=\"crosshair-new-12\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"13\"><g id=\"group-new-13\" transform=\"translate(20, -72) scale(1)\"  ><g id=\"crosshairOutline-new-13\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-13\"  filter=\"url(#outlineBlur-13)\" ></g><g id=\"dot-new-13\"  filter=\"url(#dotBlur-13)\" ><circle id=\"dot-new-13\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF9000\" fill-opacity=\"1\"    filter=\"url(#dotBlur-13)\" /></g><g id=\"crosshair-new-13\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"14\"><g id=\"group-new-14\" transform=\"translate(13, -70) scale(1)\"  ><g id=\"crosshairOutline-new-14\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-14\"  filter=\"url(#outlineBlur-14)\" ></g><g id=\"dot-new-14\"  filter=\"url(#dotBlur-14)\" ><circle id=\"dot-new-14\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF8200\" fill-opacity=\"1\"    filter=\"url(#dotBlur-14)\" /></g><g id=\"crosshair-new-14\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"15\"><g id=\"group-new-15\" transform=\"translate(8, -73) scale(1)\"  ><g id=\"crosshairOutline-new-15\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-15\"  filter=\"url(#outlineBlur-15)\" ></g><g id=\"dot-new-15\"  filter=\"url(#dotBlur-15)\" ><circle id=\"dot-new-15\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF6400\" fill-opacity=\"1\"    filter=\"url(#dotBlur-15)\" /></g><g id=\"crosshair-new-15\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"16\"><g id=\"group-new-16\" transform=\"translate(2, -76) scale(1)\"  ><g id=\"crosshairOutline-new-16\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-16\"  filter=\"url(#outlineBlur-16)\" ></g><g id=\"dot-new-16\"  filter=\"url(#dotBlur-16)\" ><circle id=\"dot-new-16\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF7300\" fill-opacity=\"1\"    filter=\"url(#dotBlur-16)\" /></g><g id=\"crosshair-new-16\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"17\"><g id=\"group-new-17\" transform=\"translate(-6, -76) scale(1)\"  ><g id=\"crosshairOutline-new-17\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-17\"  filter=\"url(#outlineBlur-17)\" ></g><g id=\"dot-new-17\"  filter=\"url(#dotBlur-17)\" ><circle id=\"dot-new-17\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF5600\" fill-opacity=\"1\"    filter=\"url(#dotBlur-17)\" /></g><g id=\"crosshair-new-17\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"18\"><g id=\"group-new-18\" transform=\"translate(-13, -73) scale(1)\"  ><g id=\"crosshairOutline-new-18\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-18\"  filter=\"url(#outlineBlur-18)\" ></g><g id=\"dot-new-18\"  filter=\"url(#dotBlur-18)\" ><circle id=\"dot-new-18\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF7300\" fill-opacity=\"1\"    filter=\"url(#dotBlur-18)\" /></g><g id=\"crosshair-new-18\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"19\"><g id=\"group-new-19\" transform=\"translate(-19, -73) scale(1)\"  ><g id=\"crosshairOutline-new-19\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-19\"  filter=\"url(#outlineBlur-19)\" ></g><g id=\"dot-new-19\"  filter=\"url(#dotBlur-19)\" ><circle id=\"dot-new-19\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF6400\" fill-opacity=\"1\"    filter=\"url(#dotBlur-19)\" /></g><g id=\"crosshair-new-19\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"20\"><g id=\"group-new-20\" transform=\"translate(-16, -75) scale(1)\"  ><g id=\"crosshairOutline-new-20\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-20\"  filter=\"url(#outlineBlur-20)\" ></g><g id=\"dot-new-20\"  filter=\"url(#dotBlur-20)\" ><circle id=\"dot-new-20\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF4700\" fill-opacity=\"1\"    filter=\"url(#dotBlur-20)\" /></g><g id=\"crosshair-new-20\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"21\"><g id=\"group-new-21\" transform=\"translate(-12, -77) scale(1)\"  ><g id=\"crosshairOutline-new-21\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-21\"  filter=\"url(#outlineBlur-21)\" ></g><g id=\"dot-new-21\"  filter=\"url(#dotBlur-21)\" ><circle id=\"dot-new-21\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF4700\" fill-opacity=\"1\"    filter=\"url(#dotBlur-21)\" /></g><g id=\"crosshair-new-21\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"22\"><g id=\"group-new-22\" transform=\"translate(-10, -77) scale(1)\"  ><g id=\"crosshairOutline-new-22\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-22\"  filter=\"url(#outlineBlur-22)\" ></g><g id=\"dot-new-22\"  filter=\"url(#dotBlur-22)\" ><circle id=\"dot-new-22\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF4700\" fill-opacity=\"1\"    filter=\"url(#dotBlur-22)\" /></g><g id=\"crosshair-new-22\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"23\"><g id=\"group-new-23\" transform=\"translate(-16, -77) scale(1)\"  ><g id=\"crosshairOutline-new-23\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-23\"  filter=\"url(#outlineBlur-23)\" ></g><g id=\"dot-new-23\"  filter=\"url(#dotBlur-23)\" ><circle id=\"dot-new-23\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF7300\" fill-opacity=\"1\"    filter=\"url(#dotBlur-23)\" /></g><g id=\"crosshair-new-23\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"24\"><g id=\"group-new-24\" transform=\"translate(-19, -79) scale(1)\"  ><g id=\"crosshairOutline-new-24\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-24\"  filter=\"url(#outlineBlur-24)\" ></g><g id=\"dot-new-24\"  filter=\"url(#dotBlur-24)\" ><circle id=\"dot-new-24\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF0000\" fill-opacity=\"1\"    filter=\"url(#dotBlur-24)\" /></g><g id=\"crosshair-new-24\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"25\"><g id=\"group-new-25\" transform=\"translate(-7, -78) scale(1)\"  ><g id=\"crosshairOutline-new-25\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-25\"  filter=\"url(#outlineBlur-25)\" ></g><g id=\"dot-new-25\"  filter=\"url(#dotBlur-25)\" ><circle id=\"dot-new-25\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF0000\" fill-opacity=\"1\"    filter=\"url(#dotBlur-25)\" /></g><g id=\"crosshair-new-25\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"26\"><g id=\"group-new-26\" transform=\"translate(9, -74) scale(1)\"  ><g id=\"crosshairOutline-new-26\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-26\"  filter=\"url(#outlineBlur-26)\" ></g><g id=\"dot-new-26\"  filter=\"url(#dotBlur-26)\" ><circle id=\"dot-new-26\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF0000\" fill-opacity=\"1\"    filter=\"url(#dotBlur-26)\" /></g><g id=\"crosshair-new-26\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"27\"><g id=\"group-new-27\" transform=\"translate(14, -72) scale(1)\"  ><g id=\"crosshairOutline-new-27\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-27\"  filter=\"url(#outlineBlur-27)\" ></g><g id=\"dot-new-27\"  filter=\"url(#dotBlur-27)\" ><circle id=\"dot-new-27\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF0000\" fill-opacity=\"1\"    filter=\"url(#dotBlur-27)\" /></g><g id=\"crosshair-new-27\" transform=\"rotate(0)\"  ></g></g></g><g data-layer-index=\"28\"><g id=\"group-new-28\" transform=\"translate(21, -68) scale(1)\"  ><g id=\"crosshairOutline-new-28\" transform=\"rotate(0)\"  ></g><g id=\"dotOutline-new-28\"  filter=\"url(#outlineBlur-28)\" ></g><g id=\"dot-new-28\"  filter=\"url(#dotBlur-28)\" ><circle id=\"dot-new-28\" cx=\"0\" cy=\"0\" r=\"2\" fill=\"#FF0000\" fill-opacity=\"1\"    filter=\"url(#dotBlur-28)\" /></g><g id=\"crosshair-new-28\" transform=\"rotate(0)\"  ></g></g></g></svg>",
+			"model": [
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FFCB00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 0,
+						"offset": 0,
+						"opacity": 0,
+						"color": "#FCBA00",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 240,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 0.11,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 0,
+						"y": -10
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FFCB00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 10,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 0.21,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 0,
+						"y": -20
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FFBC00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 0.32,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 1,
+						"y": -32
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FFAD00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 0.43,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -3,
+						"y": -42
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FFAE00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 0.52,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -6,
+						"y": -53
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF9F00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 0.62,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -11,
+						"y": -60
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FFAF00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 0.71,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -5,
+						"y": -64
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FFAE00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 0.81,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 9,
+						"y": -64
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FFBC00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 0.91,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 17,
+						"y": -65
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FFBC00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.01,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 22,
+						"y": -67
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF9000",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.11,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 27,
+						"y": -67
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF9F00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.21,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 32,
+						"y": -64
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF9F00",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.31,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 31,
+						"y": -69
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF9000",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.41,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 20,
+						"y": -72
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF8200",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.51,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 13,
+						"y": -70
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF6400",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.61,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 8,
+						"y": -73
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF7300",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.71,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 2,
+						"y": -76
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF5600",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.81,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -6,
+						"y": -76
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF7300",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 1.91,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -13,
+						"y": -73
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF6400",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.01,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -19,
+						"y": -73
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF4700",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.11,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -16,
+						"y": -75
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF4700",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.21,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -12,
+						"y": -77
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF4700",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.31,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -10,
+						"y": -77
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF7300",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.41,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -16,
+						"y": -77
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF0000",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.51,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -19,
+						"y": -79
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF0000",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.61,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": -7,
+						"y": -78
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF0000",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.71,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 9,
+						"y": -74
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF0000",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.81,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 14,
+						"y": -72
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				},
+				{
+					"dot": {
+						"diameter": 4,
+						"opacity": 1,
+						"color": "#FF0000",
+						"shape": "circle",
+						"blur": 0,
+						"thickness": 3
+					},
+					"line": {
+						"length": 0,
+						"thickness": 4,
+						"offset": 6,
+						"opacity": 0,
+						"color": "#00FC15",
+						"shape": "triangle",
+						"blur": 0,
+						"rotation": 0,
+						"visible": [
+							"bottom"
+						]
+					},
+					"outline": {
+						"thickness": 0,
+						"opacity": 0,
+						"color": "#000000",
+						"blur": 0
+					},
+					"firingOptions": {
+						"tShapeWhenFiring": false,
+						"firingOffset": 120,
+						"finalOpacity": 0,
+						"dot": {
+							"opacity": 0
+						},
+						"line": {
+							"offset": 246,
+							"opacity": 0
+						},
+						"outline": {
+							"opacity": 0
+						},
+						"mouseButton": "left",
+						"loop": false,
+						"bloomDirection": "inward",
+						"duration": 0.1,
+						"startDelay": 2.91,
+						"position": {},
+						"layer": {},
+						"easing": "linear",
+						"version": 2,
+						"direction": "normal",
+						"pressType": "hold",
+						"releaseBehavior": "reset"
+					},
+					"position": {
+						"x": 21,
+						"y": -68
+					},
+					"layer": {
+						"size": 1
+					},
+					"type": "model",
+					"migrationVersion": 2
+				}
+			]
+		},
+		"crosshairName": "CS2 Ak pattern full"
+	},
+	"last_target": 183973013,
+	"tutorial": {
+		"hasCompletedTutorial": true
+	},
+	"minimizeOnExit": false,
+	"minimizeOnLaunch": true,
+	"minimizeDestination": "Taskbar",
+	"launchOnStartup": false,
+	"defaultCrosshairVisibility": false,
+	"crosshairMoveShortcutEnabled": true,
+	"mainPageTabSelected": "saved",
+	"featuredPageTabSelected": "cs2",
+	"keybinds": {
+		"crosshairs": [],
+		"globalShortcut": {
+			"id": "globalShortcut",
+			"enabled": true,
+			"action": "globalShortcut",
+			"pressType": "press",
+			"pc": {
+				"modifiers": [
+					"Alt",
+					"Shift"
+				],
+				"key": "Z",
+				"platform": "PC"
+			},
+			"controller": null
+		},
+		"aim": {
+			"id": "aim",
+			"action": null,
+			"pressType": null,
+			"pc": {
+				"modifiers": [],
+				"key": "RightClick",
+				"platform": "PC"
+			},
+			"controller": {
+				"key": "leftTrigger",
+				"modifiers": [],
+				"platform": "Xbox"
+			}
+		},
+		"fire": {
+			"id": "fire",
+			"action": "fireAction",
+			"pressType": "hold",
+			"pc": {
+				"modifiers": [],
+				"key": "LeftClick",
+				"platform": "PC"
+			},
+			"controller": {
+				"key": "rightTrigger",
+				"modifiers": [],
+				"platform": "Xbox"
+			}
+		},
+		"reload": {
+			"id": "reload",
+			"action": "reloadAction",
+			"pressType": "press",
+			"pc": {
+				"key": "R",
+				"platform": "PC",
+				"modifiers": []
+			},
+			"controller": {
+				"key": "faceWest",
+				"modifiers": [],
+				"platform": "Xbox"
+			}
+		},
+		"randomizer": {
+			"id": "randomizer",
+			"action": "randomizeCrosshair",
+			"pressType": "press",
+			"pc": {
+				"key": "F9",
+				"modifiers": [],
+				"platform": "PC"
+			},
+			"controller": null
+		}
+	},
+	"hasSeenDesignerV3Welcome": true,
+	"hasSeenNewUITour": true,
+	"hasShownTrayBalloon": true,
+	"september2023update": true,
+	"dontShowHiddenNotificationAgain": true,
+	"dontShowMinimizedNotificationAgain": true,
+	"__internal__": {
+		"migrations": {
+			"version": "15.5.6"
+		}
+	}
+}

@@ -98,6 +98,7 @@ for /f "usebackq eol=#" %%a in ("%SRC%\manifest.txt") do (
 
 copy /y "%HERE%cfg\autoexec.cfg" "%CFG%\autoexec.cfg" >nul
 echo   autoexec.cfg OK
+call :crosshairx
 call :extras
 
 echo.
@@ -105,6 +106,20 @@ echo Done! Launch CS2 - settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
 echo For practice mode, type 'practice' in console ('practice_off' to leave).
 pause
+exit /b 0
+
+:: CrosshairX settings (the AK spray overlay), placed before the app is installed so
+:: that its first start finds them. Only where it has none yet: on the home PC the
+:: live settings are newer than the repo's.
+:crosshairx
+set "CXDIR=%APPDATA%\CrosshairX"
+echo.
+if exist "%CXDIR%\crosshairx-user-preferences.json" (
+    echo CrosshairX already has settings, left alone. To take the repo's: delete "%CXDIR%", run this again
+    exit /b 0
+)
+xcopy "%HERE%crosshairx" "%CXDIR%" /e /i /q /y >nul && echo CrosshairX settings placed: install it from Steam || echo CrosshairX settings NOT copied
+if exist "%CXDIR%\files.txt" del /q "%CXDIR%\files.txt"
 exit /b 0
 
 :: Club PC extras: ExitLag's installer and Faceplate's store page, each skipped

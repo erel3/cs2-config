@@ -5,6 +5,7 @@ on:
     paths:
       - "**/*.cfg"
       - "cfg/erel3/manifest.txt"
+      - "crosshairx/**"
       - "validate.py"
       - "setup.ps1"
       - "setup.bat"
@@ -16,6 +17,7 @@ on:
     paths:
       - "**/*.cfg"
       - "cfg/erel3/manifest.txt"
+      - "crosshairx/**"
       - "validate.py"
       - "setup.ps1"
       - "setup.bat"

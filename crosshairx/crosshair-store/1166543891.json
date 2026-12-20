@@ -1,0 +1,1895 @@
+{
+  "name": "CS2 Ak pattern full",
+  "pos": {
+    "x": 0,
+    "y": 0
+  },
+  "model": [
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FFCB00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 0,
+        "offset": 0,
+        "opacity": 0,
+        "color": "#FCBA00",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 240,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 0.11,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 0,
+        "y": -10
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FFCB00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 10,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 0.21,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 0,
+        "y": -20
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FFBC00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 0.32,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 1,
+        "y": -32
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FFAD00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 0.43,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -3,
+        "y": -42
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FFAE00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 0.52,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -6,
+        "y": -53
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF9F00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 0.62,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -11,
+        "y": -60
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FFAF00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 0.71,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -5,
+        "y": -64
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FFAE00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 0.81,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 9,
+        "y": -64
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FFBC00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 0.91,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 17,
+        "y": -65
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FFBC00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.01,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 22,
+        "y": -67
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF9000",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.11,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 27,
+        "y": -67
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF9F00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.21,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 32,
+        "y": -64
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF9F00",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.31,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 31,
+        "y": -69
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF9000",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.41,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 20,
+        "y": -72
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF8200",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.51,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 13,
+        "y": -70
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF6400",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.61,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 8,
+        "y": -73
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF7300",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.71,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 2,
+        "y": -76
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF5600",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.81,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -6,
+        "y": -76
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF7300",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 1.91,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -13,
+        "y": -73
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF6400",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.01,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -19,
+        "y": -73
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF4700",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.11,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -16,
+        "y": -75
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF4700",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.21,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -12,
+        "y": -77
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF4700",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.31,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -10,
+        "y": -77
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF7300",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.41,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -16,
+        "y": -77
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF0000",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.51,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -19,
+        "y": -79
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF0000",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.61,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": -7,
+        "y": -78
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF0000",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.71,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 9,
+        "y": -74
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF0000",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.81,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 14,
+        "y": -72
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    },
+    {
+      "dot": {
+        "diameter": 4,
+        "opacity": 1,
+        "color": "#FF0000",
+        "shape": "circle",
+        "blur": 0,
+        "thickness": 3
+      },
+      "line": {
+        "length": 0,
+        "thickness": 4,
+        "offset": 6,
+        "opacity": 0,
+        "color": "#00FC15",
+        "shape": "triangle",
+        "blur": 0,
+        "rotation": 0,
+        "visible": [
+          "bottom"
+        ]
+      },
+      "outline": {
+        "thickness": 0,
+        "opacity": 0,
+        "color": "#000000",
+        "blur": 0
+      },
+      "firingOptions": {
+        "tShapeWhenFiring": false,
+        "firingOffset": 120,
+        "finalOpacity": 0,
+        "dot": {
+          "opacity": 0
+        },
+        "line": {
+          "offset": 246,
+          "opacity": 0
+        },
+        "outline": {
+          "opacity": 0
+        },
+        "mouseButton": "left",
+        "loop": false,
+        "bloomDirection": "inward",
+        "duration": 0.1,
+        "startDelay": 2.91,
+        "position": {},
+        "layer": {},
+        "easing": "linear",
+        "version": 2,
+        "direction": "normal",
+        "pressType": "hold",
+        "releaseBehavior": "reset"
+      },
+      "position": {
+        "x": 21,
+        "y": -68
+      },
+      "layer": {
+        "size": 1
+      },
+      "type": "model",
+      "migrationVersion": 2
+    }
+  ],
+  "lastUsedAt": 1782826031320
+}

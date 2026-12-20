@@ -13,6 +13,7 @@ and numeric values outside the cvar's min/max.
 Usage: python3 validate.py
 Exit 0 = clean, 1 = problems found.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -148,6 +149,28 @@ def check_manifest():
             errs.append(f"cfg/autoexec.cfg:{lno}  exec {m.group(1)} — no cfg/{m.group(1)}.cfg")
     return errs
 
+CX_DIR = ROOT / "crosshairx"
+
+def check_crosshairx():
+    """Ensure crosshairx/files.txt and the files next to it are in sync, the settings
+    file comes last (the installers' "already set up" mark), all are valid JSON, and
+    none carries what ties it to one PC or account: this repo is public."""
+    listed = [s for s in map(str.strip, (CX_DIR / "files.txt").read_text().splitlines()) if s and not s.startswith("#")]
+    actual = {p.relative_to(CX_DIR).as_posix() for p in CX_DIR.rglob("*") if p.is_file()} - {"files.txt", ".DS_Store"}
+    errs = [f"crosshairx/{f} exists but is NOT in crosshairx/files.txt" for f in sorted(actual - set(listed))]
+    errs += [f"crosshairx/files.txt lists {f} but file is missing" for f in sorted(set(listed) - actual)]
+    if not listed or listed[-1] != "crosshairx-user-preferences.json":
+        errs.append("crosshairx/files.txt must end with crosshairx-user-preferences.json")
+    for f in sorted(actual & set(listed)):
+        try:
+            data = json.loads((CX_DIR / f).read_text(encoding="utf-8"))
+        except ValueError as e:
+            errs.append(f"crosshairx/{f} is not valid JSON: {e}")
+            continue
+        for key in sorted({"uuid", "steamLocation"} & set(data)):
+            errs.append(f"crosshairx/{f} holds {key}: remove it, this repo is public")
+    return errs
+
 def main():
     known = load_known()
     # known aliases defined within cfg files — collect first pass
@@ -170,7 +193,7 @@ def main():
                 why = value_problem(known[key], args)
                 if why:
                     bad.append((cfg.relative_to(ROOT), lno, name, why))
-    manifest_errs = check_manifest()
+    manifest_errs = check_manifest() + check_crosshairx()
     if unknowns or bad or manifest_errs:
         if unknowns:
             print("UNKNOWN cvars/commands:")

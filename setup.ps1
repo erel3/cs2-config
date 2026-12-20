@@ -141,6 +141,31 @@ foreach ($old in @("base.cfg", "binds.cfg", "crosshair.cfg", "crosshair_laptop.c
 Move-Item -Path "$ourDir\autoexec.cfg" -Destination "$gameCfgDir\autoexec.cfg" -Force
 Write-Host "Installed to $ourDir + autoexec.cfg" -ForegroundColor Green
 
+# CrosshairX settings (the AK spray overlay), placed before the app is installed so
+# that its first start finds them. Only where it has none yet: on the home PC the
+# live settings are newer than the repo's.
+$cxDir = "$env:APPDATA\CrosshairX"
+if (Test-Path "$cxDir\crosshairx-user-preferences.json") {
+    Write-Host "`nCrosshairX already has settings, left alone (to take the repo's: delete $cxDir, run this again)" -ForegroundColor Green
+} else {
+    Write-Host "`nDownloading CrosshairX settings" -ForegroundColor Cyan
+    $cxList = "$env:TEMP\crosshairx-files.txt"
+    $cxOk = [bool](Fetch-File "crosshairx/files.txt" $cxList)
+    if ($cxOk) {
+        foreach ($f in Get-Content $cxList | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") }) {
+            $dest = Join-Path $cxDir $f
+            New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
+            if (-not (Fetch-File "crosshairx/$f" $dest)) {
+                Remove-Item $dest -Force -ErrorAction SilentlyContinue
+                $cxOk = $false
+                break
+            }
+        }
+    }
+    if ($cxOk) { Write-Host "CrosshairX settings placed: install it from Steam" -ForegroundColor Green }
+    else { Write-Host "CrosshairX settings failed on all mirrors: run this again later" -ForegroundColor Yellow }
+}
+
 # Club PC extras: ExitLag's installer and Faceplate's store page, each skipped
 # when it is already there. go.erel3.me/exitlag always points at the latest
 # installer the owner dropped, so a new ExitLag version needs no edit here.

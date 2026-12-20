@@ -9,7 +9,18 @@ The Windows installers (Methods 1, 2 and 4) finish by setting these up, each ski
 - **ExitLag**: downloads [go.erel3.me/exitlag](https://go.erel3.me/exitlag) and starts the installer. The link always points at the latest drop, so a new ExitLag version needs no change here.
 - **Faceplate** (FACEIT stats in the match room, auto-accept): opens its [Chrome Web Store](https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh) page (unlisted) in Chrome; press "Add to Chrome".
 
+- **CrosshairX settings** (AK spray overlay, `Shift+Alt+Z` toggles it): placed in `%APPDATA%\CrosshairX` before the app is there. Then install CrosshairX from Steam; its first start finds them. A PC where CrosshairX already has settings is left alone: delete that folder and run the installer again to take the repo's.
+
 The links above are the fallback when an installer cannot run.
+
+**Steam Cloud for CrosshairX** should be off (its Properties → General): with it on, Steam finds its own copy next to the installed one and asks which to keep.
+
+**After changing the crosshair at home**, copy `crosshair-store/` from the home `%APPDATA%\CrosshairX` into `crosshairx/`, update `crosshairx/files.txt` if a file name changed, and refresh the settings file, keeping only the keys it already has (the rest holds an install id and paths):
+
+```sh
+cd crosshairx && f=crosshairx-user-preferences.json
+jq --tab --slurpfile old $f 'with_entries(select(.key as $k | $old[0] | has($k)))' <home copy of $f> > new.json && mv new.json $f
+```
 
 **Mouse software** (G HUB for the club's Logitech): 3200 DPI, 8000 Hz polling.
 

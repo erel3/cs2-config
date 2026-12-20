@@ -1,0 +1,6 @@
+# CrosshairX files the Windows installers place in %APPDATA%\CrosshairX, one path per line.
+# The settings file stays last: the installers take it as "already set up", so a
+# download that breaks off halfway is picked up again on the next run.
+crosshair-store/1166543891.json
+crosshair-store/manifest.json
+crosshairx-user-preferences.json

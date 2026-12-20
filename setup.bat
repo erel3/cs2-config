@@ -96,8 +96,8 @@ echo Downloading configs
 :: Download every listed file (eol=# skips comments, blanks auto-skip), plus
 :: autoexec.cfg, which rides along in staging and moves to cfg\ after the swap
 set "DL_FAIL=0"
-for /f "usebackq eol=#" %%a in ("%STAGE%\manifest.txt") do call :fetch "erel3/%%a" "%%a"
-call :fetch "autoexec.cfg" "autoexec.cfg"
+for /f "usebackq eol=#" %%a in ("%STAGE%\manifest.txt") do call :fetch "cfg/erel3/%%a" "%STAGE%\%%a"
+call :fetch "cfg/autoexec.cfg" "%STAGE%\autoexec.cfg"
 if "%DL_FAIL%"=="1" (
     echo.
     echo One or more downloads failed on ALL mirrors - every GitHub proxy blocked. Nothing changed.
@@ -118,6 +118,7 @@ for %%f in (base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg crosshair_circ
 )
 move /y "%CFG%\erel3\autoexec.cfg" "%CFG%\autoexec.cfg" >nul
 echo Installed to %CFG%\erel3 + autoexec.cfg
+call :crosshairx
 call :extras
 
 echo.
@@ -125,6 +126,25 @@ echo Done! Launch CS2 - settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
 echo For practice mode, type 'practice' in console ('practice_off' to leave).
 pause
+exit /b 0
+
+:: CrosshairX settings (the AK spray overlay), placed before the app is installed so
+:: that its first start finds them. Only where it has none yet: on the home PC the
+:: live settings are newer than the repo's.
+:crosshairx
+set "CXDIR=%APPDATA%\CrosshairX"
+echo.
+if exist "%CXDIR%\crosshairx-user-preferences.json" (
+    echo CrosshairX already has settings, left alone. To take the repo's: delete "%CXDIR%", run this again
+    exit /b 0
+)
+echo Downloading CrosshairX settings
+set "DL_FAIL=0"
+call :fetch "crosshairx/files.txt" "%TEMP%\crosshairx-files.txt"
+if "%DL_FAIL%"=="0" for /f "usebackq eol=#" %%a in ("%TEMP%\crosshairx-files.txt") do (
+    if "!DL_FAIL!"=="0" call :fetch "crosshairx/%%a" "%CXDIR%\%%a"
+)
+if "%DL_FAIL%"=="0" (echo CrosshairX settings placed: install it from Steam) else (echo CrosshairX settings failed: run this again later)
 exit /b 0
 
 :: Club PC extras: ExitLag's installer and Faceplate's store page, each skipped
@@ -155,18 +175,22 @@ reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe" 
 if defined CHROME (start "" chrome "%FACEPLATE%") else (start "" "%FACEPLATE%")
 exit /b 0
 
-:: call :fetch <path under cfg/> <file name in staging>. First mirror that answers wins.
+:: call :fetch <path in the repo> <destination file>. First mirror that answers wins;
+:: a file that failed on all of them is removed, never left half-written.
 :fetch
 set "OK="
+set "DEST=%~2"
+set "DEST=%DEST:/=\%"
 for %%h in ("%HOST1%" "%HOST2%" "%HOST3%" "%HOST4%") do (
     if not defined OK (
-        curl -fL --retry 2 "%%~h/cfg/%~1" -o "%STAGE%\%~2" >nul 2>&1 && set "OK=%%~h"
+        curl -fL --retry 2 --create-dirs "%%~h/%~1" -o "%DEST%" >nul 2>&1 && set "OK=%%~h"
     )
 )
 if defined OK (
     echo   %~1 OK ^(%OK%^)
 ) else (
     echo   %~1 FAILED on all mirrors
+    if exist "%DEST%" del /q "%DEST%"
     set "DL_FAIL=1"
 )
 exit /b 0

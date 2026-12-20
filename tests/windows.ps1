@@ -17,6 +17,10 @@
 # ExitLag and Faceplate are faked as already installed (an uninstall entry, an
 # extension folder), so the extras must say so and start nothing: the download
 # path would pull 60 MB and launch an installer on the runner.
+#
+# %APPDATA% points into the work folder, so CrosshairX's settings land there.
+# Cases with CS2 in a second library also have CrosshairX set up already: its
+# settings must survive. The others have none and must get the repo's.
 
 $ErrorActionPreference = "Stop"
 $repo  = Split-Path $PSScriptRoot -Parent
@@ -25,6 +29,7 @@ $steam = Join-Path $work "steam"
 $lib2  = Join-Path $work "Steam Library 2"
 $game  = "steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
 $cfg   = $null    # set per case by Reset-Game
+$cx    = Join-Path $work "appdata\CrosshairX"
 $live  = "http://127.0.0.1:8765"
 $dead  = "http://127.0.0.1:9"      # nothing listens: every download fails
 $script:failures = 0
@@ -38,9 +43,11 @@ function Check($ok, $what) {
 # in a second library that libraryfolders.vdf points to (backslashes doubled,
 # as Steam writes them).
 function Reset-Game([switch]$Library) {
-    Remove-Item $steam, $lib2 -Recurse -Force -ErrorAction SilentlyContinue
-    New-Item -ItemType Directory -Force -Path "$steam\steamapps" | Out-Null
+    Remove-Item $steam, $lib2, (Split-Path $cx) -Recurse -Force -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force -Path "$steam\steamapps", (Split-Path $cx) | Out-Null
     if ($Library) {
+        New-Item -ItemType Directory -Force -Path $cx | Out-Null
+        Set-Content "$cx\crosshairx-user-preferences.json" "mine"
         $script:cfg = Join-Path $lib2 $game
         $paths = ($steam, $lib2 | ForEach-Object { "`t`t`"path`"`t`t`"$($_ -replace '\\', '\\')`"" }) -join "`n"
         Set-Content "$steam\steamapps\libraryfolders.vdf" "`"libraryfolders`"`n{`n$paths`n}"
@@ -73,11 +80,23 @@ function Assert-Installed {
     Check (-not (Test-Path "$cfg\erel3.new")) "no staging folder left"
 }
 
+function Assert-CrosshairX([switch]$HadSettings) {
+    if ($HadSettings) {
+        Check ((Get-Content "$cx\crosshairx-user-preferences.json") -eq "mine") "CrosshairX: existing settings kept"
+        Check (-not (Test-Path "$cx\crosshair-store")) "CrosshairX: nothing added next to them"
+        return
+    }
+    $files = @(Get-Content "$repo\crosshairx\files.txt" | Where-Object { $_.Trim() -and -not $_.StartsWith("#") })
+    foreach ($f in $files) { Check (Same "$cx\$f" "$repo\crosshairx\$f") "CrosshairX: $f matches the repo" }
+    Check (@(Get-ChildItem $cx -Recurse -File).Count -eq $files.Count) "CrosshairX: no other file placed"
+}
+
 function Assert-Untouched {
     Check ((Get-Content "$cfg\autoexec.cfg") -eq "old") "autoexec.cfg unchanged"
     Check (Test-Path "$cfg\erel3\removed.cfg") "old erel3\ unchanged"
     Check (Test-Path "$cfg\base.cfg") "old loose base.cfg unchanged"
     Check (-not (Test-Path "$cfg\erel3.new")) "no staging folder left"
+    Check (-not (Test-Path $cx)) "CrosshairX: nothing placed"
 }
 
 # Copy of an online installer with every mirror replaced by $url.
@@ -114,6 +133,8 @@ New-Item -Path $fakeExitLag -Force | Out-Null
 Set-ItemProperty -Path $fakeExitLag -Name DisplayName -Value "ExitLag"
 New-Item -ItemType Directory -Force -Path "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Extensions\fjkapngckegjppadponpdjpcjheemedh" | Out-Null
 
+$realAppData = $env:APPDATA
+$env:APPDATA = Split-Path $cx
 $server = Start-Process python -ArgumentList "-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", $repo -PassThru -WindowStyle Hidden
 try {
     for ($i = 0; $i -lt 50; $i++) {
@@ -144,11 +165,13 @@ try {
         Write-Host "  checks:"
         if ($c.Expect -eq "installed") {
             Assert-Installed
+            Assert-CrosshairX -HadSettings:$c.Library
             Check ($out -match "ExitLag already installed") "extras: installed ExitLag is skipped"
             Check ($out -match "Faceplate already in Chrome") "extras: installed Faceplate is skipped"
         } else { Assert-Untouched }
     }
 } finally {
+    $env:APPDATA = $realAppData
     Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue
 }
 
