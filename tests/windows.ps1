@@ -10,7 +10,9 @@
 # Each case starts from a "previous install": the loose files older versions
 # left in cfg/, a stale file inside erel3/, an old autoexec and one of Valve's
 # own cfgs. Success must replace all of ours and keep Valve's; a failed
-# download must leave every byte where it was. Every installer also runs with
+# download must leave every byte where it was. The online installers also run with
+# a first mirror that accepts the connection and never answers, as a blocked one
+# can: they must give up on it once, not once per file. Every installer also runs with
 # CS2 in a second Steam library (path with spaces, found via libraryfolders.vdf),
 # the lookup club PCs with a games drive go through.
 #
@@ -32,6 +34,7 @@ $cfg   = $null    # set per case by Reset-Game
 $cx    = Join-Path $work "appdata\CrosshairX"
 $live  = "http://127.0.0.1:8765"
 $dead  = "http://127.0.0.1:9"      # nothing listens: every download fails
+$stall = "http://127.0.0.1:8766"   # accepts the connection, never answers
 $script:failures = 0
 
 function Check($ok, $what) {
@@ -99,11 +102,11 @@ function Assert-Untouched {
     Check (-not (Test-Path $cx)) "CrosshairX: nothing placed"
 }
 
-# Copy of an online installer with every mirror replaced by $url.
-function Patched($name, $url) {
+# Copy of an online installer with every mirror replaced by $url, the first one by $first.
+function Patched($name, $url, $first = $url) {
     $src = Get-Content -Raw "$repo\$name"
-    if ($name -eq "setup.ps1") { $src = $src -replace '(?s)\$hosts = @\(.*?\)', "`$hosts = @(`"$url`")" }
-    else                       { $src = $src -replace '(set "HOST\d=)[^"]+', "`${1}$url" }
+    if ($name -eq "setup.ps1") { $src = $src -replace '(?s)\$hosts = @\(.*?\)', "`$hosts = @(`"$first`", `"$url`")" }
+    else                       { $src = $src -replace '(set "HOST\d=)[^"]+', "`${1}$url" -replace '(set "HOST1=)[^"]+', "`${1}$first" }
     Check ($src -notmatch 'cs2-config(@|/)main"') "${name}: every mirror replaced"
     $out = Join-Path $work $name
     Set-Content -Path $out -Value $src -NoNewline -Encoding utf8NoBOM
@@ -135,6 +138,8 @@ New-Item -ItemType Directory -Force -Path "$env:LOCALAPPDATA\Google\Chrome\User 
 
 $realAppData = $env:APPDATA
 $env:APPDATA = Split-Path $cx
+$blocked = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 8766)
+$blocked.Start()
 $server = Start-Process python -ArgumentList "-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", $repo -PassThru -WindowStyle Hidden
 try {
     for ($i = 0; $i -lt 50; $i++) {
@@ -144,25 +149,34 @@ try {
     $runs = @{
         "setup.ps1 online"         = { Run-Ps1 (Patched "setup.ps1" $live) }
         "setup.ps1 mirrors down"   = { Run-Ps1 (Patched "setup.ps1" $dead) }
+        "setup.ps1 first mirror stalls" = { Run-Ps1 (Patched "setup.ps1" $live $stall) }
         "setup.bat online"         = { Run-Bat (Patched "setup.bat" $live) }
         "setup.bat mirrors down"   = { Run-Bat (Patched "setup.bat" $dead) }
+        "setup.bat first mirror stalls" = { Run-Bat (Patched "setup.bat" $live $stall) }
         "install.bat from the zip" = { Run-Bat "$repo\install.bat" }
     }
     $cases = @(
         @{ Run = "setup.ps1 online";         Library = $false; Expect = "installed" },
         @{ Run = "setup.ps1 online";         Library = $true;  Expect = "installed" },
         @{ Run = "setup.ps1 mirrors down";   Library = $false; Expect = "untouched" },
+        @{ Run = "setup.ps1 first mirror stalls"; Library = $false; Expect = "installed" },
         @{ Run = "setup.bat online";         Library = $false; Expect = "installed" },
         @{ Run = "setup.bat online";         Library = $true;  Expect = "installed" },
         @{ Run = "setup.bat mirrors down";   Library = $false; Expect = "untouched" },
+        @{ Run = "setup.bat first mirror stalls"; Library = $false; Expect = "installed" },
         @{ Run = "install.bat from the zip"; Library = $false; Expect = "installed" },
         @{ Run = "install.bat from the zip"; Library = $true;  Expect = "installed" }
     )
     foreach ($c in $cases) {
         Write-Host "`n=== $($c.Run)$(if ($c.Library) { ', CS2 in a second library' })" -ForegroundColor Cyan
         Reset-Game -Library:$c.Library
+        $clock = [Diagnostics.Stopwatch]::StartNew()
         $out = & $runs[$c.Run]
         Write-Host "  checks:"
+        if ($c.Run -like "*stalls") {
+            $s = [int]$clock.Elapsed.TotalSeconds
+            Check ($s -ge 14 -and $s -lt 30) "waited for the stalled mirror once ($s s)"
+        }
         if ($c.Expect -eq "installed") {
             Assert-Installed
             Assert-CrosshairX -HadSettings:$c.Library
@@ -172,6 +186,7 @@ try {
     }
 } finally {
     $env:APPDATA = $realAppData
+    $blocked.Stop()
     Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue
 }
 

@@ -39,14 +39,14 @@ irm https://go.erel3.me/cs2 | iex
 If it fails, paste these into PowerShell. Try the primary URL first; if the network blocks it, fall through the list:
 
 ```powershell
-# Primary — jsDelivr CDN (usually unblocked)
+# Primary — GitHub itself (newest version; may be blocked in KZ and similar regions)
+irm https://raw.githubusercontent.com/erel3/cs2-config/main/setup.ps1 | iex
+
+# Fallback 1 — jsDelivr CDN (usually unblocked; can be up to 12 hours behind)
 irm https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/setup.ps1 | iex
 
-# Fallback 1 — statically.io (different CDN infra)
+# Fallback 2 — statically.io (different CDN infra)
 irm https://cdn.statically.io/gh/erel3/cs2-config@main/setup.ps1 | iex
-
-# Fallback 2 — raw GitHub (original; may be blocked in KZ and similar regions)
-irm https://raw.githubusercontent.com/erel3/cs2-config/main/setup.ps1 | iex
 
 # Fallback 3 — githack (another raw-file proxy)
 irm https://rawcdn.githack.com/erel3/cs2-config/main/setup.ps1 | iex
@@ -54,19 +54,23 @@ irm https://rawcdn.githack.com/erel3/cs2-config/main/setup.ps1 | iex
 
 Pipes the script into memory — no `.ps1` file on disk, so ExecutionPolicy doesn't apply.
 
-**Why multiple hosts?** jsDelivr and statically.io are *public CDNs that auto-mirror any open-source GitHub repo* — nothing is deployed or pushed to them. The moment a file exists in a public GitHub repo, it's reachable at `cdn.jsdelivr.net/gh/<user>/<repo>@<branch>/<path>` (syntax: `@main`, `@<tag>`, or `@<commit-sha>`). jsDelivr watches GitHub for pushes and purges its cache within ~10–12 min (sometimes faster via their Purge API). Statically.io works the same way on a different CDN backbone (Cloudflare), and `rawcdn.githack.com` proxies raw GitHub URLs directly. All three are free, unmetered, no signup. Each lives on different IP ranges / DNS infra, so regional filters (like some KZ PC clubs blocking `raw.githubusercontent.com`) rarely catch all of them at once. No GitHub Pages, no release pipeline — push to `main`, URLs update automatically.
+**Why multiple hosts?** jsDelivr and statically.io are *public CDNs that auto-mirror any open-source GitHub repo* — nothing is deployed or pushed to them. The moment a file exists in a public GitHub repo, it's reachable at `cdn.jsdelivr.net/gh/<user>/<repo>@<branch>/<path>` (syntax: `@main`, `@<tag>`, or `@<commit-sha>`). The price is age: GitHub serves a push within 5 minutes, jsDelivr can keep the previous version for 12 hours, and clearing its cache by hand did not help (it fetched the old version again, then throttled the requests). So GitHub goes first everywhere, and the installers move on to the next host when one does not answer within 15 seconds. Statically.io works the same way on a different CDN backbone (Cloudflare), and `rawcdn.githack.com` proxies raw GitHub URLs directly. All three are free, unmetered, no signup. Each lives on different IP ranges / DNS infra, so regional filters (like some KZ PC clubs blocking `raw.githubusercontent.com`) rarely catch all of them at once. No GitHub Pages, no release pipeline — push to `main`, URLs update automatically.
 
 ### Method 2: cmd.exe + batch file
 
 If PowerShell is blocked entirely, paste into **cmd.exe**:
 ```cmd
+curl -fL --retry 2 https://raw.githubusercontent.com/erel3/cs2-config/main/setup.bat -o %TEMP%\cs2.bat && %TEMP%\cs2.bat
+```
+If GitHub is blocked:
+```cmd
 curl -fL --retry 2 https://cdn.statically.io/gh/erel3/cs2-config@main/setup.bat -o %TEMP%\cs2.bat && %TEMP%\cs2.bat
 ```
-Uses only `curl.exe` (built into Windows 10+) + batch. No PowerShell needed. Served via statically.io because jsDelivr refuses `.bat` (it strips Windows executable extensions as a safety measure); the downloaded `.bat` itself then fetches all configs via jsDelivr. The script pauses on error so you can read the message if something fails.
+Uses only `curl.exe` (built into Windows 10+) + batch. No PowerShell needed. The fallback is statically.io because jsDelivr refuses `.bat` (it strips Windows executable extensions as a safety measure); the downloaded `.bat` itself then fetches all configs from the first host that answers. The script pauses on error so you can read the message if something fails.
 
 ### Method 3: cmd.exe one-liner (no prompts, installs everything)
 
-Absolute fallback — clears old files, downloads all configs and the repo's `autoexec.cfg` (all modules). Paste line by line:
+Absolute fallback, through jsDelivr, for when GitHub is blocked too — clears old files, downloads all configs and the repo's `autoexec.cfg` (all modules). Paste line by line:
 ```cmd
 set "C=%ProgramFiles(x86)%\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
 for %f in (base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg crosshair_circle.cfg crosshair_dynamic.cfg crosshair_old.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg manifest.txt) do del /q "%C%\%f" 2>nul
@@ -93,6 +97,8 @@ No internet needed after download. No PowerShell, no curl.
 ### macOS (CrossOver)
 
 ```bash
+bash <(curl -fsL --retry 2 https://raw.githubusercontent.com/erel3/cs2-config/main/setup-mac.sh)
+# if GitHub is blocked
 bash <(curl -fsL --retry 2 https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/setup-mac.sh)
 ```
 

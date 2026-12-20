@@ -6,13 +6,15 @@ title CS2 Config Installer
 
 :: Multiple public GitHub mirrors - tried in order per file, first-reachable wins.
 :: All are free auto-proxies of the public repo; no deploy step on our side.
+:: GitHub itself goes first: it serves a push within 5 minutes, jsDelivr can
+:: keep the previous version for 12 hours.
 :: File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
 :: Everything goes into <game>\cfg\erel3\ except autoexec.cfg, so uninstall =
 :: delete that folder + autoexec.cfg.
 :: Adding a new cfg = 1 line in manifest, no script edits anywhere.
-set "HOST1=https://cdn.jsdelivr.net/gh/erel3/cs2-config@main"
-set "HOST2=https://cdn.statically.io/gh/erel3/cs2-config@main"
-set "HOST3=https://raw.githubusercontent.com/erel3/cs2-config/main"
+set "HOST1=https://raw.githubusercontent.com/erel3/cs2-config/main"
+set "HOST2=https://cdn.jsdelivr.net/gh/erel3/cs2-config@main"
+set "HOST3=https://cdn.statically.io/gh/erel3/cs2-config@main"
 set "HOST4=https://rawcdn.githack.com/erel3/cs2-config/main"
 
 :: Find Steam path via registry
@@ -77,13 +79,10 @@ mkdir "%STAGE%"
 :: Download manifest first - drives file list and autoexec
 echo.
 echo Fetching manifest...
-set "MANIFEST_OK="
-for %%h in ("!HOST1!" "!HOST2!" "!HOST3!" "!HOST4!") do (
-    if not defined MANIFEST_OK (
-        curl -fL --retry 2 "%%~h/cfg/erel3/manifest.txt" -o "%STAGE%\manifest.txt" >nul 2>&1 && set "MANIFEST_OK=%%~h"
-    )
-)
-if not defined MANIFEST_OK (
+set "DL_FAIL=0"
+set "GOOD="
+call :fetch "cfg/erel3/manifest.txt" "%STAGE%\manifest.txt"
+if "%DL_FAIL%"=="1" (
     echo ERROR: cfg/erel3/manifest.txt unreachable on every mirror. Nothing changed.
     rmdir /s /q "%STAGE%"
     pause
@@ -95,7 +94,6 @@ echo Downloading configs
 
 :: Download every listed file (eol=# skips comments, blanks auto-skip), plus
 :: autoexec.cfg, which rides along in staging and moves to cfg\ after the swap
-set "DL_FAIL=0"
 for /f "usebackq eol=#" %%a in ("%STAGE%\manifest.txt") do call :fetch "cfg/erel3/%%a" "%STAGE%\%%a"
 call :fetch "cfg/autoexec.cfg" "%STAGE%\autoexec.cfg"
 if "%DL_FAIL%"=="1" (
@@ -177,16 +175,20 @@ exit /b 0
 
 :: call :fetch <path in the repo> <destination file>. First mirror that answers wins;
 :: a file that failed on all of them is removed, never left half-written.
+:: GOOD, the mirror that answered last, goes first for the next file, so a blocked
+:: one costs its 15 seconds once, not once per file. --retry-max-time keeps curl
+:: from repeating a timeout; quick errors are still retried.
 :fetch
 set "OK="
 set "DEST=%~2"
 set "DEST=%DEST:/=\%"
-for %%h in ("%HOST1%" "%HOST2%" "%HOST3%" "%HOST4%") do (
+for %%h in (%GOOD% "%HOST1%" "%HOST2%" "%HOST3%" "%HOST4%") do (
     if not defined OK (
-        curl -fL --retry 2 --create-dirs "%%~h/%~1" -o "%DEST%" >nul 2>&1 && set "OK=%%~h"
+        curl -fL --max-time 15 --retry 2 --retry-max-time 15 --create-dirs "%%~h/%~1" -o "%DEST%" >nul 2>&1 && set "OK=%%~h"
     )
 )
 if defined OK (
+    set GOOD="%OK%"
     echo   %~1 OK ^(%OK%^)
 ) else (
     echo   %~1 FAILED on all mirrors

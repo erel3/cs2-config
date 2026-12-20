@@ -1,25 +1,29 @@
 # CS2 Config Installer
-# Run: irm https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/setup.ps1 | iex
+# Run: irm https://raw.githubusercontent.com/erel3/cs2-config/main/setup.ps1 | iex
 #
 # Tries multiple public GitHub mirrors in order — the first one the network
 # allows wins. All are free auto-proxies of the same public repo; no deploy
-# step on our side. jsDelivr keeps a file up to 12 h, so CI clears its cache after each push.
+# step on our side. GitHub itself goes first: it serves a push within 5 minutes,
+# jsDelivr can keep the previous version for 12 hours.
 # File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
 # Everything goes into <game>/cfg/erel3/ except autoexec.cfg, so uninstall =
 # delete that folder + autoexec.cfg.
 # Adding a new cfg = 1 line in manifest, no script edits anywhere.
 
 $hosts = @(
+    "https://raw.githubusercontent.com/erel3/cs2-config/main",
     "https://cdn.jsdelivr.net/gh/erel3/cs2-config@main",
     "https://cdn.statically.io/gh/erel3/cs2-config@main",
-    "https://raw.githubusercontent.com/erel3/cs2-config/main",
     "https://rawcdn.githack.com/erel3/cs2-config/main"
 )
 
+# The mirror that answered goes first for the next file, so a blocked one costs
+# its 15 seconds once, not once per file.
 function Fetch-File($path, $dest) {
     foreach ($h in $hosts) {
         try {
-            Invoke-WebRequest "$h/$path" -OutFile $dest -UseBasicParsing -ErrorAction Stop
+            Invoke-WebRequest "$h/$path" -OutFile $dest -UseBasicParsing -TimeoutSec 15 -ErrorAction Stop
+            $script:hosts = @($h) + @($hosts -ne $h)
             return $h
         } catch { continue }
     }

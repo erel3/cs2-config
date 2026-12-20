@@ -4,11 +4,15 @@
 # test are this commit's. Same cases as tests/windows.ps1: a previous install
 # (loose old files, a stale erel3/ file, an old autoexec, one of Valve's cfgs)
 # must be replaced on success and left byte-for-byte alone when every
-# download fails. Runs in CI on ubuntu-latest and locally on the Mac.
+# download fails. A first mirror that accepts the connection and never answers, as
+# a blocked one can, must be waited for once, not once per file. Runs in CI on
+# ubuntu-latest and locally on the Mac.
 set -u
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 WORK=$(mktemp -d)
-trap 'rm -rf "$WORK"' EXIT
+python3 -c 'import socket, time; s = socket.create_server(("127.0.0.1", 8766)); time.sleep(300)' &
+STALL=$!
+trap 'kill $STALL; rm -rf "$WORK"' EXIT
 CFG="$WORK/steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg"
 FAILURES=0
 
@@ -26,17 +30,17 @@ reset_game() {
     echo old > "$CFG/erel3/removed.cfg"
 }
 
-patched() {  # $1 = mirror URL; prints the path of a patched setup-mac.sh
+patched() {  # $1 = mirror URLs, quoted; prints the path of a patched setup-mac.sh
     sed -e "s#^STEAM_ROOT=.*#STEAM_ROOT=\"$WORK/steam\"#" \
         -e "/^HOSTS=(/,/^)/c\\
-HOSTS=(\"$1\")
+HOSTS=($1)
 " "$REPO/setup-mac.sh" > "$WORK/run.sh"
     echo "$WORK/run.sh"
 }
 
 echo "=== setup-mac.sh online"
 reset_game
-bash "$(patched "file://$REPO")" </dev/null
+bash "$(patched "'file://$REPO'")" </dev/null
 echo "  checks:"
 while read -r f; do
     case "$f" in ''|\#*) continue ;; esac
@@ -53,12 +57,21 @@ check "no staging folder left" test ! -e "$CFG/erel3.new"
 
 echo; echo "=== setup-mac.sh mirrors down"
 reset_game
-bash "$(patched "file:///nonexistent")" </dev/null
+bash "$(patched "'file:///nonexistent'")" </dev/null
 echo "  checks:"
 check "autoexec.cfg unchanged" grep -qx old "$CFG/autoexec.cfg"
 check "old erel3/ unchanged" test -e "$CFG/erel3/removed.cfg"
 check "old loose base.cfg unchanged" test -e "$CFG/base.cfg"
 check "no staging folder left" test ! -e "$CFG/erel3.new"
+
+echo; echo "=== setup-mac.sh first mirror stalls"
+reset_game
+SECONDS=0
+bash "$(patched "'http://127.0.0.1:8766' 'file://$REPO'")" </dev/null
+waited=$SECONDS
+echo "  checks:"
+check "waited for the stalled mirror once ($waited s)" test "$waited" -ge 14 -a "$waited" -lt 30
+check "installed from the next mirror" cmp -s "$CFG/autoexec.cfg" "$REPO/cfg/autoexec.cfg"
 
 echo
 if [ "$FAILURES" -gt 0 ]; then echo "$FAILURES check(s) failed"; exit 1; fi

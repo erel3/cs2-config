@@ -1,26 +1,31 @@
 #!/bin/bash
 # CS2 Config Installer for macOS (CrossOver)
-# Run: curl -fsL https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/setup-mac.sh | bash
+# Run: curl -fsL https://raw.githubusercontent.com/erel3/cs2-config/main/setup-mac.sh | bash
 #
 # Tries multiple public GitHub mirrors in order per file — first-reachable wins.
 # All free auto-proxies of the public repo; no deploy step on our side.
+# GitHub itself goes first: it serves a push within 5 minutes, jsDelivr can
+# keep the previous version for 12 hours.
 # File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
 # Everything goes into <game>/cfg/erel3/ except autoexec.cfg, so uninstall =
 # delete that folder + autoexec.cfg.
 # Adding a new cfg = 1 line in manifest, no script edits anywhere.
 
 HOSTS=(
+  "https://raw.githubusercontent.com/erel3/cs2-config/main"
   "https://cdn.jsdelivr.net/gh/erel3/cs2-config@main"
   "https://cdn.statically.io/gh/erel3/cs2-config@main"
-  "https://raw.githubusercontent.com/erel3/cs2-config/main"
   "https://rawcdn.githack.com/erel3/cs2-config/main"
 )
 
 fetch() {
-  # $1 = relative path, $2 = destination
+  # $1 = relative path, $2 = destination. USED, the mirror that served the
+  # manifest, goes first, so a blocked one costs its 15 seconds once, not once
+  # per file. --retry-max-time keeps curl from repeating a timeout; quick errors
+  # are still retried.
   local path=$1 dest=$2 h
-  for h in "${HOSTS[@]}"; do
-    if curl -fsL --retry 2 "$h/$path" -o "$dest"; then
+  for h in $USED "${HOSTS[@]}"; do
+    if curl -fsL --max-time 15 --retry 2 --retry-max-time 15 "$h/$path" -o "$dest"; then
       echo "$h"
       return 0
     fi
@@ -47,7 +52,8 @@ mkdir -p "$STAGE"
 MANIFEST="$STAGE/manifest.txt"
 echo ""
 echo "Fetching manifest..."
-if ! fetch "cfg/erel3/manifest.txt" "$MANIFEST" >/dev/null; then
+USED=""
+if ! USED=$(fetch "cfg/erel3/manifest.txt" "$MANIFEST"); then
     echo "ERROR: cfg/erel3/manifest.txt unreachable on every mirror. Nothing changed."
     rm -rf "$STAGE"
     exit 1
@@ -64,19 +70,17 @@ DOWNLOADS+=("autoexec.cfg")
 
 echo ""
 echo "Downloading ${#DOWNLOADS[@]} configs"
-USED=""
 FAILED=0
 for file in "${DOWNLOADS[@]}"; do
     printf "  %s..." "$file"
-    if h=$(fetch "cfg/$file" "$STAGE/${file##*/}"); then
+    if fetch "cfg/$file" "$STAGE/${file##*/}" >/dev/null; then
         echo " OK"
-        [ -z "$USED" ] && USED="$h"
     else
         echo " FAILED on all mirrors"
         FAILED=$((FAILED + 1))
     fi
 done
-[ -n "$USED" ] && echo "First-reachable mirror: $USED"
+echo "First-reachable mirror: $USED"
 if [ "$FAILED" -gt 0 ]; then
     echo ""
     echo "$FAILED file(s) failed on ALL mirrors — every GitHub proxy blocked. Nothing changed."
