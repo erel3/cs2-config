@@ -3,7 +3,7 @@
 #
 # Tries multiple public GitHub mirrors in order — the first one the network
 # allows wins. All are free auto-proxies of the same public repo; no deploy
-# step on our side. jsDelivr can cache ~10 min after each push.
+# step on our side. jsDelivr keeps a file up to 12 h, so CI clears its cache after each push.
 # File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
 # Everything goes into <game>/cfg/erel3/ except autoexec.cfg, so uninstall =
 # delete that folder + autoexec.cfg.

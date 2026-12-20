@@ -30,7 +30,13 @@ Try methods top to bottom. If one fails, move to the next.
 
 ### Method 1: PowerShell (fastest)
 
-Paste into PowerShell. Try the primary URL first; if the network blocks it, fall through the list:
+Short link, easy to type by hand (`https://` is required; it leads to the primary URL below):
+
+```powershell
+irm https://go.erel3.me/cs2 | iex
+```
+
+If it fails, paste these into PowerShell. Try the primary URL first; if the network blocks it, fall through the list:
 
 ```powershell
 # Primary — jsDelivr CDN (usually unblocked)
