@@ -117,11 +117,12 @@ def extract_refs(cfg_path):
             yield (i, head, parts[1:])
 
 OUR_DIR = ROOT / "cfg" / "erel3"
+ROOT_CFGS = {"autoexec.cfg", "listenserver.cfg"}  # the game runs these by their name and place
 
 def check_manifest():
-    """Ensure cfg/erel3/manifest.txt and cfg/erel3/*.cfg are in sync, autoexec.cfg
-    is the only file at the cfg/ root (uninstall = delete erel3/ + autoexec.cfg),
-    and every `exec` in it resolves to a file."""
+    """Ensure cfg/erel3/manifest.txt and cfg/erel3/*.cfg are in sync, only the files of
+    ROOT_CFGS lie at the cfg/ root (the installers and the uninstall know no other),
+    and every `exec` in any cfg resolves to a file."""
     manifest = OUR_DIR / "manifest.txt"
     if not manifest.exists():
         return ["cfg/erel3/manifest.txt missing"]
@@ -141,12 +142,13 @@ def check_manifest():
     for f in sorted(listed - actual):
         errs.append(f"cfg/erel3/manifest.txt lists {f} but file is missing")
     for p in sorted((ROOT / "cfg").iterdir()):
-        if p.name not in ("autoexec.cfg", "erel3"):
-            errs.append(f"cfg/{p.name} sits at the cfg/ root — only autoexec.cfg belongs there, move it into cfg/erel3/")
-    for lno, raw in enumerate((ROOT / "cfg" / "autoexec.cfg").read_text().splitlines(), 1):
-        m = re.match(r"\s*exec\s+(\S+)", raw)
-        if m and not (ROOT / "cfg" / f"{m.group(1)}.cfg").exists():
-            errs.append(f"cfg/autoexec.cfg:{lno}  exec {m.group(1)} — no cfg/{m.group(1)}.cfg")
+        if p.name not in ROOT_CFGS | {"erel3"}:
+            errs.append(f"cfg/{p.name} sits at the cfg/ root — only {', '.join(sorted(ROOT_CFGS))} belong there, move it into cfg/erel3/")
+    for p in sorted((ROOT / "cfg").rglob("*.cfg")):
+        for lno, raw in enumerate(p.read_text().splitlines(), 1):
+            for name in re.findall(r"\bexec\s+([\w/]+)", raw.split("//", 1)[0]):
+                if not (ROOT / "cfg" / f"{name}.cfg").exists():
+                    errs.append(f"{p.relative_to(ROOT)}:{lno}  exec {name} — no cfg/{name}.cfg")
     return errs
 
 CX_DIR = ROOT / "crosshairx"
@@ -171,6 +173,29 @@ def check_crosshairx():
             errs.append(f"crosshairx/{f} holds {key}: remove it, this repo is public")
     return errs
 
+GUIDES = ROOT / "annotations"
+
+def check_guides():
+    """Ensure annotations/files.txt and annotations/local/<name>/<name>.txt are in sync, every
+    name starts with squad_ (the installers delete by it), the game can take each (its map is
+    named, 300 nodes at most), and none holds a Steam id: this repo is public."""
+    listed = [s for s in map(str.strip, (GUIDES / "files.txt").read_text().splitlines()) if s and not s.startswith("#")]
+    actual = {p.relative_to(GUIDES / "local").as_posix() for p in (GUIDES / "local").rglob("*") if p.is_file()} - {".DS_Store"}
+    errs = [f"annotations/files.txt: {g} must be squad_<map>" for g in listed if not re.fullmatch(r"squad_\w+", g)]
+    wanted = {f"{g}/{g}.txt" for g in listed}
+    errs += [f"annotations/local/{f} exists but is NOT in annotations/files.txt" for f in sorted(actual - wanted)]
+    errs += [f"annotations/files.txt lists {f} but file is missing" for f in sorted(wanted - actual)]
+    for f in sorted(actual & wanted):
+        text = (GUIDES / "local" / f).read_text(encoding="utf-8")
+        nodes = len(re.findall(r"^\tMapAnnotationNode\d+ = ", text, re.M))
+        if not text.startswith("<!-- kv3 ") or not re.search(r'^\tMapName = "\w+"$', text, re.M) or text.count("{") != text.count("}"):
+            errs.append(f"annotations/local/{f} is not a guide the game reads")
+        if not 0 < nodes <= 300:
+            errs.append(f"annotations/local/{f} has {nodes} nodes, the game takes 1 to 300")
+        if re.search(r"7656119\d{10}|U:1:\d", text):
+            errs.append(f"annotations/local/{f} holds a Steam id: this repo is public")
+    return errs
+
 def main():
     known = load_known()
     # known aliases defined within cfg files — collect first pass
@@ -193,7 +218,7 @@ def main():
                 why = value_problem(known[key], args)
                 if why:
                     bad.append((cfg.relative_to(ROOT), lno, name, why))
-    manifest_errs = check_manifest() + check_crosshairx()
+    manifest_errs = check_manifest() + check_crosshairx() + check_guides()
     if unknowns or bad or manifest_errs:
         if unknowns:
             print("UNKNOWN cvars/commands:")

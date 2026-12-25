@@ -14,6 +14,7 @@ python3 -c 'import socket, time; s = socket.create_server(("127.0.0.1", 8766)); 
 STALL=$!
 trap 'kill $STALL; rm -rf "$WORK"' EXIT
 CFG="$WORK/steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg"
+GUIDES="${CFG%/cfg}/annotations/local"
 FAILURES=0
 
 check() {  # $1 = description, rest = test command
@@ -22,9 +23,10 @@ check() {  # $1 = description, rest = test command
 }
 
 reset_game() {
-    rm -rf "$CFG"
-    mkdir -p "$CFG/erel3"
-    for f in base.cfg crosshair_laptop.cfg practice.cfg manifest.txt gamemode_competitive.cfg autoexec.cfg; do
+    rm -rf "$CFG" "$GUIDES"
+    mkdir -p "$CFG/erel3" "$GUIDES/squad_old" "$GUIDES/mine"
+    echo old | tee "$GUIDES/squad_old/squad_old.txt" > "$GUIDES/mine/mine.txt"
+    for f in base.cfg crosshair_laptop.cfg practice.cfg manifest.txt gamemode_competitive.cfg autoexec.cfg listenserver.cfg; do
         echo old > "$CFG/$f"
     done
     echo old > "$CFG/erel3/removed.cfg"
@@ -48,6 +50,14 @@ while read -r f; do
 done < "$REPO/cfg/erel3/manifest.txt"
 check "erel3/manifest.txt matches the repo" cmp -s "$CFG/erel3/manifest.txt" "$REPO/cfg/erel3/manifest.txt"
 check "autoexec.cfg matches the repo" cmp -s "$CFG/autoexec.cfg" "$REPO/cfg/autoexec.cfg"
+check "listenserver.cfg matches the repo" cmp -s "$CFG/listenserver.cfg" "$REPO/cfg/listenserver.cfg"
+check "no file of the cfg/ root left in erel3/" test ! -e "$CFG/erel3/listenserver.cfg" -a ! -e "$CFG/erel3/autoexec.cfg"
+while read -r g; do
+    case "$g" in ''|\#*) continue ;; esac
+    check "map guide $g matches the repo" cmp -s "$GUIDES/$g/$g.txt" "$REPO/annotations/local/$g/$g.txt"
+done < "$REPO/annotations/files.txt"
+check "a guide dropped from the repo is gone" test ! -e "$GUIDES/squad_old"
+check "the player's own guide is kept" grep -qx old "$GUIDES/mine/mine.txt"
 check "stale erel3/removed.cfg is gone" test ! -e "$CFG/erel3/removed.cfg"
 for f in base.cfg crosshair_laptop.cfg practice.cfg manifest.txt; do
     check "old loose $f is gone" test ! -e "$CFG/$f"
@@ -62,7 +72,18 @@ echo "  checks:"
 check "autoexec.cfg unchanged" grep -qx old "$CFG/autoexec.cfg"
 check "old erel3/ unchanged" test -e "$CFG/erel3/removed.cfg"
 check "old loose base.cfg unchanged" test -e "$CFG/base.cfg"
+check "listenserver.cfg unchanged" grep -qx old "$CFG/listenserver.cfg"
+check "old map guide unchanged" test -e "$GUIDES/squad_old/squad_old.txt"
 check "no staging folder left" test ! -e "$CFG/erel3.new"
+
+echo; echo "=== setup-mac.sh a map guide missing on every mirror"
+reset_game
+sed -i.bak 's#annotations/local/\$g/#annotations/none/#' "$(patched "'file://$REPO'")"
+bash "$WORK/run.sh" </dev/null
+echo "  checks:"
+check "the configs are installed" cmp -s "$CFG/listenserver.cfg" "$REPO/cfg/listenserver.cfg"
+check "old map guide kept" test -e "$GUIDES/squad_old/squad_old.txt"
+check "no new one half placed" test ! -e "$GUIDES/squad_dust2"
 
 echo; echo "=== setup-mac.sh first mirror stalls"
 reset_game

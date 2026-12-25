@@ -30,7 +30,8 @@ $work  = Join-Path ([IO.Path]::GetTempPath()) "cs2cfg-test"
 $steam = Join-Path $work "steam"
 $lib2  = Join-Path $work "Steam Library 2"
 $game  = "steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
-$cfg   = $null    # set per case by Reset-Game
+$cfg   = $null    # set per case by Reset-Game, as is the folder of map guides
+$guides = $null
 $cx    = Join-Path $work "appdata\CrosshairX"
 $live  = "http://127.0.0.1:8765"
 $dead  = "http://127.0.0.1:9"      # nothing listens: every download fails
@@ -57,12 +58,16 @@ function Reset-Game([switch]$Library) {
     } else {
         $script:cfg = Join-Path $steam $game
     }
-    New-Item -ItemType Directory -Force -Path "$cfg\erel3" | Out-Null
+    $script:guides = Join-Path (Split-Path $cfg) "annotations\local"
+    New-Item -ItemType Directory -Force -Path "$cfg\erel3", "$guides\squad_old", "$guides\mine" | Out-Null
+    Set-Content "$guides\squad_old\squad_old.txt" "old"
+    Set-Content "$guides\mine\mine.txt" "mine"
     foreach ($f in "base.cfg", "crosshair_laptop.cfg", "practice.cfg", "manifest.txt", "gamemode_competitive.cfg") {
         Set-Content "$cfg\$f" "old"
     }
     Set-Content "$cfg\erel3\removed.cfg" "old"
     Set-Content "$cfg\autoexec.cfg" "old"
+    Set-Content "$cfg\listenserver.cfg" "old"
 }
 
 function Same($installed, $original) {
@@ -74,13 +79,29 @@ function Assert-Installed {
     foreach ($f in @($files) + "manifest.txt") {
         Check (Same "$cfg\erel3\$f" "$repo\cfg\erel3\$f") "erel3\$f matches the repo"
     }
-    Check (Same "$cfg\autoexec.cfg" "$repo\cfg\autoexec.cfg") "autoexec.cfg matches the repo"
+    foreach ($f in "autoexec.cfg", "listenserver.cfg") {
+        Check (Same "$cfg\$f" "$repo\cfg\$f") "$f matches the repo"
+        Check (-not (Test-Path "$cfg\erel3\$f")) "$f not left in erel3"
+    }
     Check (-not (Test-Path "$cfg\erel3\removed.cfg")) "stale erel3\removed.cfg is gone"
     foreach ($f in "base.cfg", "crosshair_laptop.cfg", "practice.cfg", "manifest.txt") {
         Check (-not (Test-Path "$cfg\$f")) "old loose $f is gone"
     }
     Check (Test-Path "$cfg\gamemode_competitive.cfg") "Valve's gamemode_competitive.cfg is kept"
     Check (-not (Test-Path "$cfg\erel3.new")) "no staging folder left"
+}
+
+function Assert-Guides([switch]$Missing) {
+    Check ((Get-Content "$guides\mine\mine.txt") -eq "mine") "the player's own guide is kept"
+    if ($Missing) {
+        Check (Test-Path "$guides\squad_old\squad_old.txt") "old map guide kept"
+        Check (@(Get-ChildItem $guides).Count -eq 2) "no new one half placed"
+        return
+    }
+    foreach ($g in Get-Content "$repo\annotations\files.txt" | Where-Object { $_.Trim() -and -not $_.StartsWith("#") }) {
+        Check (Same "$guides\$g\$g.txt" "$repo\annotations\local\$g\$g.txt") "map guide $g matches the repo"
+    }
+    Check (-not (Test-Path "$guides\squad_old")) "a guide dropped from the repo is gone"
 }
 
 function Assert-CrosshairX([switch]$HadSettings) {
@@ -98,16 +119,20 @@ function Assert-Untouched {
     Check ((Get-Content "$cfg\autoexec.cfg") -eq "old") "autoexec.cfg unchanged"
     Check (Test-Path "$cfg\erel3\removed.cfg") "old erel3\ unchanged"
     Check (Test-Path "$cfg\base.cfg") "old loose base.cfg unchanged"
+    Check ((Get-Content "$cfg\listenserver.cfg") -eq "old") "listenserver.cfg unchanged"
+    Check (Test-Path "$guides\squad_old\squad_old.txt") "old map guide unchanged"
     Check (-not (Test-Path "$cfg\erel3.new")) "no staging folder left"
     Check (-not (Test-Path $cx)) "CrosshairX: nothing placed"
 }
 
-# Copy of an online installer with every mirror replaced by $url, the first one by $first.
-function Patched($name, $url, $first = $url) {
+# Copy of an online installer with every mirror replaced by $url, the first one by $first;
+# with -NoGuides it asks for map guides no mirror has.
+function Patched($name, $url, $first = $url, [switch]$NoGuides) {
     $src = Get-Content -Raw "$repo\$name"
     if ($name -eq "setup.ps1") { $src = $src -replace '(?s)\$hosts = @\(.*?\)', "`$hosts = @(`"$first`", `"$url`")" }
     else                       { $src = $src -replace '(set "HOST\d=)[^"]+', "`${1}$url" -replace '(set "HOST1=)[^"]+', "`${1}$first" }
     Check ($src -notmatch 'cs2-config(@|/)main"') "${name}: every mirror replaced"
+    if ($NoGuides) { $src = $src.Replace("annotations/local/", "annotations/none/") }
     $out = Join-Path $work $name
     Set-Content -Path $out -Value $src -NoNewline -Encoding utf8NoBOM
     $out
@@ -150,6 +175,8 @@ try {
         "setup.ps1 online"         = { Run-Ps1 (Patched "setup.ps1" $live) }
         "setup.ps1 mirrors down"   = { Run-Ps1 (Patched "setup.ps1" $dead) }
         "setup.ps1 first mirror stalls" = { Run-Ps1 (Patched "setup.ps1" $live $stall) }
+        "setup.ps1 guide missing"  = { Run-Ps1 (Patched "setup.ps1" $live -NoGuides) }
+        "setup.bat guide missing"  = { Run-Bat (Patched "setup.bat" $live -NoGuides) }
         "setup.bat online"         = { Run-Bat (Patched "setup.bat" $live) }
         "setup.bat mirrors down"   = { Run-Bat (Patched "setup.bat" $dead) }
         "setup.bat first mirror stalls" = { Run-Bat (Patched "setup.bat" $live $stall) }
@@ -160,6 +187,8 @@ try {
         @{ Run = "setup.ps1 online";         Library = $true;  Expect = "installed" },
         @{ Run = "setup.ps1 mirrors down";   Library = $false; Expect = "untouched" },
         @{ Run = "setup.ps1 first mirror stalls"; Library = $false; Expect = "installed" },
+        @{ Run = "setup.ps1 guide missing";  Library = $false; Expect = "installed" },
+        @{ Run = "setup.bat guide missing";  Library = $false; Expect = "installed" },
         @{ Run = "setup.bat online";         Library = $false; Expect = "installed" },
         @{ Run = "setup.bat online";         Library = $true;  Expect = "installed" },
         @{ Run = "setup.bat mirrors down";   Library = $false; Expect = "untouched" },
@@ -179,6 +208,7 @@ try {
         }
         if ($c.Expect -eq "installed") {
             Assert-Installed
+            Assert-Guides -Missing:($c.Run -like "*guide missing")
             Assert-CrosshairX -HadSettings:$c.Library
             Check ($out -match "ExitLag already installed") "extras: installed ExitLag is skipped"
             Check ($out -match "Faceplate already in Chrome") "extras: installed Faceplate is skipped"

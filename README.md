@@ -75,8 +75,9 @@ Absolute fallback, through jsDelivr, for when GitHub is blocked too — clears o
 set "C=%ProgramFiles(x86)%\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg"
 for %f in (base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg crosshair_circle.cfg crosshair_dynamic.cfg crosshair_old.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg manifest.txt) do del /q "%C%\%f" 2>nul
 rmdir /s /q "%C%\erel3" 2>nul & mkdir "%C%\erel3"
-for %f in (base.cfg binds.cfg crosshair.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg) do curl -fL --retry 2 https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/cfg/erel3/%f -o "%C%\erel3\%f"
-curl -fL --retry 2 https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/cfg/autoexec.cfg -o "%C%\autoexec.cfg"
+for %f in (base.cfg binds.cfg crosshair.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg practice_keys_off.cfg fresh.cfg) do curl -fL --retry 2 https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/cfg/erel3/%f -o "%C%\erel3\%f"
+for %f in (autoexec.cfg listenserver.cfg) do curl -fL --retry 2 https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/cfg/%f -o "%C%\%f"
+for %f in (squad_dust2) do curl -fL --retry 2 --create-dirs https://cdn.jsdelivr.net/gh/erel3/cs2-config@main/annotations/local/%f/%f.txt -o "%C%\..\annotations\local\%f\%f.txt"
 ```
 > **Note:** If Steam is not in `Program Files (x86)`, replace the path in the first line. Check Steam → Settings → Storage for the actual path.
 
@@ -91,7 +92,7 @@ No internet needed after download. No PowerShell, no curl.
 ### Method 5: Fully manual
 
 1. Download ZIP (same as above)
-2. Copy **everything inside `cfg/`** into `...\Counter-Strike Global Offensive\game\csgo\cfg\` — `autoexec.cfg` plus the `erel3` folder (delete any old `erel3` folder first)
+2. Copy **everything inside `cfg/`** into `...\Counter-Strike Global Offensive\game\csgo\cfg\` — `autoexec.cfg`, `listenserver.cfg` plus the `erel3` folder (delete any old `erel3` folder first) — and the folder `annotations/` into `...\game\csgo\`
 3. If autoexec doesn't run, add `+exec autoexec` to CS2 launch options
 
 ### macOS (CrossOver)
@@ -106,10 +107,10 @@ Every method installs everything: the repo's `cfg/autoexec.cfg` decides what run
 
 ## Where Files Go
 
-Only `autoexec.cfg` sits in the game's `cfg/` folder; every other file lives in `cfg/erel3/` and autoexec loads them with `exec erel3/<name>`. The repo's `cfg/` has the same layout.
+Only `autoexec.cfg` and `listenserver.cfg` sit in the game's `cfg/` folder, where the game itself runs them: the first at its start, the second at the start of every map you host yourself. Every other file lives in `cfg/erel3/` and is loaded with `exec erel3/<name>`. Our map guides go into `annotations/local/squad_<map>/`, beside `cfg/`. The repo has the same layout.
 
-- **Reinstall = clean install.** The scripts download into `erel3.new`, then replace `erel3/` whole, delete the loose files older versions put straight into `cfg/`, and rewrite `autoexec.cfg`. A config dropped from the repo disappears from the PC on the next run. If any download fails on every mirror, nothing on the PC is touched.
-- **Uninstall:** delete `cfg/erel3/` and `cfg/autoexec.cfg`. Nothing else is ours.
+- **Reinstall = clean install.** The scripts download into `erel3.new`, then replace `erel3/` whole, delete the loose files older versions put straight into `cfg/`, and rewrite `autoexec.cfg` and `listenserver.cfg`. Map guides named `squad_*` are replaced too, any other guide is left alone. A config dropped from the repo disappears from the PC on the next run. If any download fails on every mirror, nothing on the PC is touched.
+- **Uninstall:** delete `cfg/erel3/`, `cfg/autoexec.cfg`, `cfg/listenserver.cfg` and `annotations/local/squad_*`. Nothing else is ours.
 
 ## What's Changed
 
@@ -170,7 +171,10 @@ Sensitivity **1.00** @ 3200 DPI (eDPI 3200), zoom sensitivity 1.0.
 
 1. **Play → Practice with Bots → Competitive** → pick map → invite friends (optional) → Go
 2. Open console (`~`), type `practice` (alias for `exec erel3/practice`)
-3. When done, type `practice_off` — resets bot state, cheats, timescale, xray, and unbinds practice keys (otherwise `bot_stop 1` will freeze bots on other maps like aimrush)
+3. For our lineups: `Esc` → **No Map Guide** (top left) → **Local Storage: squad_<map>**, see [Map guides](#map-guides)
+4. When done, press `F11` — `practice_off` and back to the main menu. `practice_off` alone resets bot state, cheats, timescale, xray, and unbinds practice keys
+
+**Forgot to leave?** The next map you host starts clean by itself: `listenserver.cfg` runs `erel3/fresh.cfg`, which resets what practice changed (frozen bots, cheats, keys). It does not run on other servers, so before FACEIT or matchmaking leave with `F11`, or the practice keys stay until the game restarts.
 
 **Competitive sub-mode (NOT Casual).** Casual on Ancient/Shoots loads the **night** variant (Aug 2025+) with different lighting — lineup landmarks shift. Competitive loads the same day build as FACEIT / Premier — lineups transfer 1:1.
 
@@ -194,7 +198,15 @@ Gives you: infinite grenades + full kit on spawn, trajectory preview, auto-respa
 | `-` | No-spread toggle |
 | `F8` / `F9` | Seed T / CT spawn at crosshair, tagged `seed_mark` (wallbang drill) |
 | `F10` | Wipe custom seeds only — map defaults stay intact |
+| `F11` | Leave: `practice_off` and back to the main menu |
 | `F12` | Toggle spawn visualizer (bbox + text overlay) |
+
+### Map guides
+
+Our approved lineups as the game's own map guides, `annotations/local/squad_<map>/`: a circle where to stand, a mark where to aim, how to throw, a small picture of where it lands, and for a running throw a line along the run. So far: Dust 2, T side.
+
+- **Pick it once per map** in the Esc menu, before or after `practice`: only guides of the current map are listed, and the picked one comes back after every restart (`'`). Without `practice` the game shows only the first 30 points of a guide, the ten most thrown lineups. A cfg cannot pick it: `annotation_load` answers `Missing file ''` to every name (tried in the game on 2026-12-25).
+- **New lineups:** every install brings the guides of that moment. In the squad's workspace: `cd squad && just lineups guide && cp -R .lineups/guides/ ../config/annotations/`, then `python3 validate.py` and push. A new map also goes into Method 3 above.
 
 **Wallbang drill:** CS2 has no "respawn at death position" cvar. Workaround — seed custom spawn entities at your chosen angles, then let random respawn cycle bots through them (alongside the map's built-in spawns):
 

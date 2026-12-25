@@ -5,9 +5,9 @@
 # allows wins. All are free auto-proxies of the same public repo; no deploy
 # step on our side. GitHub itself goes first: it serves a push within 5 minutes,
 # jsDelivr can keep the previous version for 12 hours.
-# File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
-# Everything goes into <game>/cfg/erel3/ except autoexec.cfg, so uninstall =
-# delete that folder + autoexec.cfg.
+# File list driven by cfg/erel3/manifest.txt; autoexec.cfg and listenserver.cfg are the repo's own.
+# Everything goes into <game>/cfg/erel3/ except those two and the map guides
+# (<game>/annotations/local/squad_*), so uninstall = delete these.
 # Adding a new cfg = 1 line in manifest, no script edits anywhere.
 
 $hosts = @(
@@ -101,10 +101,11 @@ if (-not $mh) {
     return
 }
 
-# Manifest = one filename per line (skip blanks and #-comments). autoexec.cfg
-# rides along in the staging folder and moves to the cfg/ root after the swap.
-$files = @(Get-Content $manifestPath | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") })
-$downloads = @($files | ForEach-Object { "erel3/$_" }) + "autoexec.cfg"
+# Manifest = one filename per line (skip blanks and #-comments). The two files of the
+# cfg/ root ride along in the staging folder and move there after the swap.
+function Read-List($path) { @(Get-Content $path | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") }) }
+$rootFiles = "autoexec.cfg", "listenserver.cfg"
+$downloads = @(Read-List $manifestPath | ForEach-Object { "erel3/$_" }) + $rootFiles
 
 Write-Host "`nDownloading $($downloads.Count) configs" -ForegroundColor Cyan
 $failed = 0
@@ -142,8 +143,29 @@ foreach ($old in @("base.cfg", "binds.cfg", "crosshair.cfg", "crosshair_laptop.c
                    "practice.cfg", "practice_off.cfg", "manifest.txt")) {
     Remove-Item -Path "$gameCfgDir\$old" -ErrorAction SilentlyContinue
 }
-Move-Item -Path "$ourDir\autoexec.cfg" -Destination "$gameCfgDir\autoexec.cfg" -Force
-Write-Host "Installed to $ourDir + autoexec.cfg" -ForegroundColor Green
+foreach ($f in $rootFiles) { Move-Item -Path "$ourDir\$f" -Destination "$gameCfgDir\$f" -Force }
+Write-Host "Installed to $ourDir + $($rootFiles -join ' + ')" -ForegroundColor Green
+
+# Our map guides. The old ones go only once every new one arrived; without them the
+# configs still work, so a failure here is only said.
+Write-Host "`nDownloading map guides" -ForegroundColor Cyan
+$guideDir = Join-Path (Split-Path $gameCfgDir) "annotations\local"
+$guideStage = "$env:TEMP\squad-guides"
+Remove-Item $guideStage -Recurse -Force -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force -Path $guideStage | Out-Null
+$guidesOk = [bool](Fetch-File "annotations/files.txt" "$guideStage\files.txt")
+$guides = @(if ($guidesOk) { Read-List "$guideStage\files.txt" })
+foreach ($g in $guides) {
+    if ($guidesOk) { $guidesOk = [bool](Fetch-File "annotations/local/$g/$g.txt" "$guideStage\$g.txt") }
+}
+if ($guidesOk) {
+    Remove-Item "$guideDir\squad_*" -Recurse -Force -ErrorAction SilentlyContinue
+    foreach ($g in $guides) {
+        New-Item -ItemType Directory -Force -Path "$guideDir\$g" | Out-Null
+        Move-Item "$guideStage\$g.txt" "$guideDir\$g\$g.txt"
+        Write-Host "  $g OK" -ForegroundColor Green
+    }
+} else { Write-Host "Map guides failed on all mirrors, the old ones are kept: run this again later" -ForegroundColor Yellow }
 
 # CrosshairX settings (the AK spray overlay), placed before the app is installed so
 # that its first start finds them. Only where it has none yet: on the home PC the
@@ -156,7 +178,7 @@ if (Test-Path "$cxDir\crosshairx-user-preferences.json") {
     $cxList = "$env:TEMP\crosshairx-files.txt"
     $cxOk = [bool](Fetch-File "crosshairx/files.txt" $cxList)
     if ($cxOk) {
-        foreach ($f in Get-Content $cxList | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") }) {
+        foreach ($f in Read-List $cxList) {
             $dest = Join-Path $cxDir $f
             New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
             if (-not (Fetch-File "crosshairx/$f" $dest)) {
@@ -195,5 +217,5 @@ if (Test-Path "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Extensions\fjka
 }
 Write-Host "`nDone! Launch CS2 — settings apply automatically." -ForegroundColor Green
 Write-Host "If autoexec doesn't run, add '+exec autoexec' to CS2 launch options." -ForegroundColor Yellow
-Write-Host "For practice mode, type 'practice' in console ('practice_off' to leave)." -ForegroundColor Yellow
+Write-Host "For practice mode, type 'practice' in console (F11 or 'practice_off' to leave)." -ForegroundColor Yellow
 Write-Host "For video settings, set them manually in-game (see README)." -ForegroundColor Yellow

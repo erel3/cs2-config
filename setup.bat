@@ -8,9 +8,9 @@ title CS2 Config Installer
 :: All are free auto-proxies of the public repo; no deploy step on our side.
 :: GitHub itself goes first: it serves a push within 5 minutes, jsDelivr can
 :: keep the previous version for 12 hours.
-:: File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
-:: Everything goes into <game>\cfg\erel3\ except autoexec.cfg, so uninstall =
-:: delete that folder + autoexec.cfg.
+:: File list driven by cfg/erel3/manifest.txt; autoexec.cfg and listenserver.cfg are the repo's own.
+:: Everything goes into <game>\cfg\erel3\ except those two and the map guides
+:: (<game>\annotations\local\squad_*), so uninstall = delete these.
 :: Adding a new cfg = 1 line in manifest, no script edits anywhere.
 set "HOST1=https://raw.githubusercontent.com/erel3/cs2-config/main"
 set "HOST2=https://cdn.jsdelivr.net/gh/erel3/cs2-config@main"
@@ -92,10 +92,10 @@ if "%DL_FAIL%"=="1" (
 echo.
 echo Downloading configs
 
-:: Download every listed file (eol=# skips comments, blanks auto-skip), plus
-:: autoexec.cfg, which rides along in staging and moves to cfg\ after the swap
+:: Download every listed file (eol=# skips comments, blanks auto-skip), plus the two
+:: of the cfg\ root, which ride along in staging and move there after the swap
 for /f "usebackq eol=#" %%a in ("%STAGE%\manifest.txt") do call :fetch "cfg/erel3/%%a" "%STAGE%\%%a"
-call :fetch "cfg/autoexec.cfg" "%STAGE%\autoexec.cfg"
+for %%f in (autoexec.cfg listenserver.cfg) do call :fetch "cfg/%%f" "%STAGE%\%%f"
 if "%DL_FAIL%"=="1" (
     echo.
     echo One or more downloads failed on ALL mirrors - every GitHub proxy blocked. Nothing changed.
@@ -114,16 +114,41 @@ ren "%STAGE%" erel3
 for %%f in (base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg crosshair_circle.cfg crosshair_dynamic.cfg crosshair_old.cfg viewmodel.cfg mouse.cfg practice.cfg practice_off.cfg manifest.txt) do (
     if exist "%CFG%\%%f" del /q "%CFG%\%%f"
 )
-move /y "%CFG%\erel3\autoexec.cfg" "%CFG%\autoexec.cfg" >nul
-echo Installed to %CFG%\erel3 + autoexec.cfg
+for %%f in (autoexec.cfg listenserver.cfg) do move /y "%CFG%\erel3\%%f" "%CFG%\%%f" >nul
+echo Installed to %CFG%\erel3 + autoexec.cfg + listenserver.cfg
+call :guides
 call :crosshairx
 call :extras
 
 echo.
 echo Done! Launch CS2 - settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
-echo For practice mode, type 'practice' in console ('practice_off' to leave).
+echo For practice mode, type 'practice' in console (F11 or 'practice_off' to leave).
 pause
+exit /b 0
+
+:: Our map guides. The old ones go only once every new one arrived; without them the
+:: configs still work, so a failure here is only said.
+:guides
+set "GUIDES=%CFG%\..\annotations\local"
+set "GSTAGE=%TEMP%\squad-guides"
+echo.
+echo Downloading map guides
+if exist "%GSTAGE%" rmdir /s /q "%GSTAGE%"
+set "DL_FAIL=0"
+call :fetch "annotations/files.txt" "%GSTAGE%\files.txt"
+if "%DL_FAIL%"=="0" for /f "usebackq eol=#" %%a in ("%GSTAGE%\files.txt") do (
+    if "!DL_FAIL!"=="0" call :fetch "annotations/local/%%a/%%a.txt" "%GSTAGE%\%%a.txt"
+)
+if not "%DL_FAIL%"=="0" (
+    echo Map guides failed, the old ones are kept: run this again later
+    exit /b 0
+)
+for /d %%d in ("%GUIDES%\squad_*") do rmdir /s /q "%%d"
+for /f "usebackq eol=#" %%a in ("%GSTAGE%\files.txt") do (
+    mkdir "%GUIDES%\%%a"
+    move /y "%GSTAGE%\%%a.txt" "%GUIDES%\%%a\%%a.txt" >nul
+)
 exit /b 0
 
 :: CrosshairX settings (the AK spray overlay), placed before the app is installed so

@@ -6,9 +6,9 @@
 # All free auto-proxies of the public repo; no deploy step on our side.
 # GitHub itself goes first: it serves a push within 5 minutes, jsDelivr can
 # keep the previous version for 12 hours.
-# File list driven by cfg/erel3/manifest.txt; autoexec.cfg is the repo's own.
-# Everything goes into <game>/cfg/erel3/ except autoexec.cfg, so uninstall =
-# delete that folder + autoexec.cfg.
+# File list driven by cfg/erel3/manifest.txt; autoexec.cfg and listenserver.cfg are the repo's own.
+# Everything goes into <game>/cfg/erel3/ except those two and the map guides
+# (<game>/annotations/local/squad_*), so uninstall = delete these.
 # Adding a new cfg = 1 line in manifest, no script edits anywhere.
 
 HOSTS=(
@@ -59,14 +59,14 @@ if ! USED=$(fetch "cfg/erel3/manifest.txt" "$MANIFEST"); then
     exit 1
 fi
 
-# Manifest = one filename per line (bash 3.2 compatible). autoexec.cfg rides
-# along in staging and moves to the cfg/ root after the swap.
+# Manifest = one filename per line (bash 3.2 compatible). The two files of the cfg/
+# root ride along in staging and move there after the swap.
 DOWNLOADS=()
 while read -r fname || [ -n "$fname" ]; do
     case "$fname" in ''|\#*) continue ;; esac
     DOWNLOADS+=("erel3/$fname")
 done < "$MANIFEST"
-DOWNLOADS+=("autoexec.cfg")
+DOWNLOADS+=("autoexec.cfg" "listenserver.cfg")
 
 echo ""
 echo "Downloading ${#DOWNLOADS[@]} configs"
@@ -100,10 +100,39 @@ for old in base.cfg binds.cfg crosshair.cfg crosshair_laptop.cfg crosshair_circl
            practice.cfg practice_off.cfg manifest.txt; do
     rm -f "$GAME_CFG_DIR/$old"
 done
-mv "$OUR_DIR/autoexec.cfg" "$GAME_CFG_DIR/autoexec.cfg"
-echo "Installed to $OUR_DIR + autoexec.cfg"
+mv "$OUR_DIR/autoexec.cfg" "$OUR_DIR/listenserver.cfg" "$GAME_CFG_DIR/"
+echo "Installed to $OUR_DIR + autoexec.cfg + listenserver.cfg"
+
+# Our map guides. The old ones go only once every new one arrived; without them the
+# configs still work, so a failure here is only said.
+echo ""
+echo "Downloading map guides"
+GUIDE_DIR="${GAME_CFG_DIR%/cfg}/annotations/local"
+GUIDE_STAGE=$(mktemp -d)
+GUIDES=()
+GUIDES_OK=1
+if fetch "annotations/files.txt" "$GUIDE_STAGE/files.txt" >/dev/null; then
+    while read -r g || [ -n "$g" ]; do
+        case "$g" in ''|\#*) continue ;; esac
+        GUIDES+=("$g")
+        fetch "annotations/local/$g/$g.txt" "$GUIDE_STAGE/$g.txt" >/dev/null || GUIDES_OK=0
+    done < "$GUIDE_STAGE/files.txt"
+else
+    GUIDES_OK=0
+fi
+if [ "$GUIDES_OK" = 1 ]; then
+    rm -rf "$GUIDE_DIR"/squad_*
+    for g in "${GUIDES[@]}"; do
+        mkdir -p "$GUIDE_DIR/$g"
+        mv "$GUIDE_STAGE/$g.txt" "$GUIDE_DIR/$g/$g.txt"
+        echo "  $g OK"
+    done
+else
+    echo "Map guides failed on all mirrors, the old ones are kept: run this again later"
+fi
+rm -rf "$GUIDE_STAGE"
 echo ""
 echo "Done! Launch CS2 — settings apply automatically."
 echo "If autoexec doesn't run, add '+exec autoexec' to CS2 launch options."
-echo "For practice mode, type 'practice' in console ('practice_off' to leave)."
+echo "For practice mode, type 'practice' in console (F11 or 'practice_off' to leave)."
 echo "For video settings, set them manually in-game (see README)."

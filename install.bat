@@ -6,9 +6,9 @@ title CS2 Config Installer (offline)
 
 :: This script installs configs from the same folder it's in.
 :: Download the ZIP, extract, double-click install.bat.
-:: File list driven by cfg\erel3\manifest.txt; autoexec.cfg is the repo's own.
-:: Everything goes into <game>\cfg\erel3\ except autoexec.cfg, so uninstall =
-:: delete that folder + autoexec.cfg.
+:: File list driven by cfg\erel3\manifest.txt; autoexec.cfg and listenserver.cfg are the repo's own.
+:: Everything goes into <game>\cfg\erel3\ except those two and the map guides
+:: (<game>\annotations\local\squad_*), so uninstall = delete these.
 :: Adding a new cfg = 1 line in manifest, no script edits anywhere.
 
 set "HERE=%~dp0"
@@ -96,15 +96,21 @@ for /f "usebackq eol=#" %%a in ("%SRC%\manifest.txt") do (
     )
 )
 
-copy /y "%HERE%cfg\autoexec.cfg" "%CFG%\autoexec.cfg" >nul
-echo   autoexec.cfg OK
+for %%f in (autoexec.cfg listenserver.cfg) do (
+    copy /y "%HERE%cfg\%%f" "%CFG%\%%f" >nul
+    echo   %%f OK
+)
+
+:: Our map guides
+for /d %%d in ("%CFG%\..\annotations\local\squad_*") do rmdir /s /q "%%d"
+xcopy "%HERE%annotations\local" "%CFG%\..\annotations\local" /e /i /q /y >nul && echo   map guides OK || echo   map guides NOT copied
 call :crosshairx
 call :extras
 
 echo.
 echo Done! Launch CS2 - settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
-echo For practice mode, type 'practice' in console ('practice_off' to leave).
+echo For practice mode, type 'practice' in console (F11 or 'practice_off' to leave).
 pause
 exit /b 0
 

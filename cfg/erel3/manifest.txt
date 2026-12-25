@@ -1,6 +1,7 @@
 # Files the installers put into <game>/cfg/erel3/, one per line (# = comment).
-# autoexec.cfg is not listed: it is the only file at the cfg/ root, installed
-# as-is from the repo, and decides which of these run at game start.
+# autoexec.cfg and listenserver.cfg are not listed: they lie at the cfg/ root, where the
+# game itself runs them (at its start; at the start of a map of our own), and are
+# installed as-is from the repo.
 base.cfg
 binds.cfg
 crosshair.cfg
@@ -8,3 +9,5 @@ viewmodel.cfg
 mouse.cfg
 practice.cfg
 practice_off.cfg
+practice_keys_off.cfg
+fresh.cfg

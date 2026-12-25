@@ -1,0 +1,3 @@
+# Our map guides, one name per line: annotations/local/<name>/<name>.txt here and in <game>/csgo.
+# Written with the guides by `just lineups guide` of the squad's workspace.
+squad_dust2
