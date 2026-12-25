@@ -205,7 +205,7 @@ Gives you: infinite grenades + full kit on spawn, trajectory preview, auto-respa
 
 Our approved lineups as the game's own map guides, `annotations/local/squad_<map>/`: a circle where to stand, a mark where to aim, how to throw, a small picture of where it lands, and for a running throw a line along the run. So far: Dust 2, T side.
 
-- **Pick it once per map** in the Esc menu, before or after `practice`: only guides of the current map are listed, and the picked one comes back after every restart (`'`). Without `practice` the game shows only the first 30 points of a guide, the ten most thrown lineups. A cfg cannot pick it: `annotation_load` answers `Missing file ''` to every name (tried in the game on 2026-12-25).
+- **Pick it once per map after every start of the game** in the Esc menu, before or after `practice`: only guides of the current map are listed, and the picked one comes back after every restart (`'`) and map change, until the game is closed. Without `practice` the game shows only the first 30 points of a guide, the ten most thrown lineups. A cfg cannot pick it: the game keeps the pick in its memory and only that menu sets it. `annotation_load` takes the name of a map and loads what was picked for it, or answers `Missing file ''` (tried in the game on 2026-12-25).
 - **New lineups:** every install brings the guides of that moment. In the squad's workspace: `cd squad && just lineups guide && cp -R .lineups/guides/ ../config/annotations/`, then `python3 validate.py` and push. A new map also goes into Method 3 above.
 
 **Wallbang drill:** CS2 has no "respawn at death position" cvar. Workaround — seed custom spawn entities at your chosen angles, then let random respawn cycle bots through them (alongside the map's built-in spawns):
