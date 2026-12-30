@@ -23,6 +23,10 @@
 # %APPDATA% points into the work folder, so CrosshairX's settings land there.
 # Cases with CS2 in a second library also have CrosshairX set up already: its
 # settings must survive. The others have none and must get the repo's.
+#
+# The last step, Steam's list of Workshop maps, runs against a fake Steam that closes on
+# -shutdown: with CS2 in a second library the answer is Enter (list renamed, Steam started
+# again), otherwise n (nothing changes).
 
 $ErrorActionPreference = "Stop"
 $repo  = Split-Path $PSScriptRoot -Parent
@@ -36,6 +40,7 @@ $cx    = Join-Path $work "appdata\CrosshairX"
 $live  = "http://127.0.0.1:8765"
 $dead  = "http://127.0.0.1:9"      # nothing listens: every download fails
 $stall = "http://127.0.0.1:8766"   # accepts the connection, never answers
+$fakeSteam = Join-Path $work "steam.exe"
 $script:failures = 0
 
 function Check($ok, $what) {
@@ -47,6 +52,7 @@ function Check($ok, $what) {
 # in a second library that libraryfolders.vdf points to (backslashes doubled,
 # as Steam writes them).
 function Reset-Game([switch]$Library) {
+    Get-Process steam -ErrorAction SilentlyContinue | Where-Object Path -like "*\cs2cfg-test\steam\steam.exe" | Stop-Process -Force -PassThru | Wait-Process
     Remove-Item $steam, $lib2, (Split-Path $cx) -Recurse -Force -ErrorAction SilentlyContinue
     New-Item -ItemType Directory -Force -Path "$steam\steamapps", (Split-Path $cx) | Out-Null
     if ($Library) {
@@ -68,6 +74,11 @@ function Reset-Game([switch]$Library) {
     Set-Content "$cfg\erel3\removed.cfg" "old"
     Set-Content "$cfg\autoexec.cfg" "old"
     Set-Content "$cfg\listenserver.cfg" "old"
+    $script:mapList = [IO.Path]::GetFullPath("$cfg\..\..\..\..\..\workshop\appworkshop_730.acf")
+    New-Item -ItemType Directory -Force -Path (Split-Path $mapList) | Out-Null
+    Set-Content $mapList "everybody's maps"
+    Copy-Item $fakeSteam "$steam\steam.exe"
+    $script:steamId = (Start-Process "$steam\steam.exe" -PassThru).Id
 }
 
 function Same($installed, $original) {
@@ -115,6 +126,18 @@ function Assert-CrosshairX([switch]$HadSettings) {
     Check (@(Get-ChildItem $cx -Recurse -File).Count -eq $files.Count) "CrosshairX: no other file placed"
 }
 
+function Assert-MapList([switch]$Renamed) {
+    $running = @(Get-Process steam -ErrorAction SilentlyContinue | Where-Object Path -like "*\cs2cfg-test\steam\steam.exe")
+    if ($Renamed) {
+        Check (-not (Test-Path $mapList)) "Workshop list: gone"
+        Check ((Get-Content "$mapList.bak") -eq "everybody's maps") "Workshop list: kept as .bak"
+        Check ($running.Count -eq 1 -and $running[0].Id -ne $steamId) "Steam was closed and started again"
+        return
+    }
+    Check ((Get-Content $mapList) -eq "everybody's maps") "Workshop list: unchanged"
+    Check ($running.Count -eq 1 -and $running[0].Id -eq $steamId) "Steam was left running"
+}
+
 function Assert-Untouched {
     Check ((Get-Content "$cfg\autoexec.cfg") -eq "old") "autoexec.cfg unchanged"
     Check (Test-Path "$cfg\erel3\removed.cfg") "old erel3\ unchanged"
@@ -139,21 +162,24 @@ function Patched($name, $url, $first = $url, [switch]$NoGuides) {
 }
 
 # setup.ps1 the way the README runs it: text piped into iex under Windows PowerShell 5.1.
-# Both print what the installer printed and return it, for the extras checks.
-function Run-Ps1($path) {
-    $out = powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "Get-Content -Raw -Encoding UTF8 '$path' | Invoke-Expression" 2>&1 | Out-String
-    Write-Host $out
-    $out
-}
-# stdin from NUL so every `pause` returns at once.
-function Run-Bat($path) {
-    $out = cmd.exe /c "`"$path`" < NUL" 2>&1 | Out-String
+function Run-Ps1($path) { Run "powershell.exe" "-NoProfile -ExecutionPolicy Bypass -Command `"Get-Content -Raw -Encoding UTF8 '$path' | Invoke-Expression`"" }
+# The answer comes through a pipe: after chcp 65001 `set /p` reads nothing from a redirected file.
+function Run-Bat($path) { Run "cmd.exe" "/c `"type `"$work\answer.txt`" | `"$path`"`"" }
+# Prints what the installer printed and returns it, for the extras checks. stdin is the answer
+# to the last step; every `pause` after it returns at once. Output goes through a file: the
+# Steam an installer starts would hold a pipe open.
+function Run($exe, $arguments) {
+    $p = Start-Process $exe $arguments -PassThru -NoNewWindow -RedirectStandardInput "$work\answer.txt" -RedirectStandardOutput "$work\out.txt" -RedirectStandardError "$work\err.txt"
+    $p.WaitForExit()
+    $out = Get-Content "$work\out.txt", "$work\err.txt" | Out-String
     Write-Host $out
     $out
 }
 
 Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $work | Out-Null
+# Windows PowerShell builds it: pwsh cannot make an .exe
+powershell.exe -NoProfile -Command "Add-Type -OutputType WindowsApplication -OutputAssembly '$fakeSteam' -TypeDefinition 'using System.Diagnostics; class P { static void Main(string[] a) { var me = Process.GetCurrentProcess(); if (a.Length == 0) System.Threading.Thread.Sleep(180000); else foreach (var p in Process.GetProcessesByName(me.ProcessName)) if (p.Id != me.Id) p.Kill(); } }'"
 New-Item -Path "HKLM:\SOFTWARE\Valve\Steam" -Force | Out-Null
 Set-ItemProperty -Path "HKLM:\SOFTWARE\Valve\Steam" -Name InstallPath -Value $steam
 $fakeExitLag = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\ExitLag-ci"
@@ -199,6 +225,7 @@ try {
     foreach ($c in $cases) {
         Write-Host "`n=== $($c.Run)$(if ($c.Library) { ', CS2 in a second library' })" -ForegroundColor Cyan
         Reset-Game -Library:$c.Library
+        Set-Content "$work\answer.txt" $(if ($c.Library) { "" } else { "n" })
         $clock = [Diagnostics.Stopwatch]::StartNew()
         $out = & $runs[$c.Run]
         Write-Host "  checks:"
@@ -212,11 +239,14 @@ try {
             Assert-CrosshairX -HadSettings:$c.Library
             Check ($out -match "ExitLag already installed") "extras: installed ExitLag is skipped"
             Check ($out -match "Faceplate already in Chrome") "extras: installed Faceplate is skipped"
+            Check ($out -match "(?s)Faceplate already.*Optional: stop Steam.*Done.*ExitLag already") "order: Faceplate, maps, done, ExitLag last"
         } else { Assert-Untouched }
+        Assert-MapList -Renamed:$c.Library
     }
 } finally {
     $env:APPDATA = $realAppData
     $blocked.Stop()
+    Get-Process steam -ErrorAction SilentlyContinue | Where-Object Path -like "*\cs2cfg-test\steam\steam.exe" | Stop-Process -Force
     Stop-Process -Id $server.Id -Force -ErrorAction SilentlyContinue
 }
 

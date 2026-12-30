@@ -4,12 +4,12 @@ Portable CS2 configuration for quick setup at computer clubs.
 
 ## Club PC Extras
 
-The Windows installers (Methods 1, 2 and 4) finish by setting these up, each skipped when it is already there:
-
-- **ExitLag**: downloads [go.erel3.me/exitlag](https://go.erel3.me/exitlag) and starts the installer. The link always points at the latest drop, so a new ExitLag version needs no change here.
-- **Faceplate** (FACEIT stats in the match room, auto-accept): opens its [Chrome Web Store](https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh) page (unlisted) in Chrome; press "Add to Chrome".
+The Windows installers (Methods 1, 2 and 4) finish by setting these up, in this order, each skipped when it is already there:
 
 - **CrosshairX settings** (AK spray overlay, `Shift+Alt+Z` toggles it): placed in `%APPDATA%\CrosshairX` before the app is there. Then install CrosshairX from Steam; its first start finds them. A PC where CrosshairX already has settings is left alone: delete that folder and run the installer again to take the repo's.
+- **Faceplate** (FACEIT stats in the match room, auto-accept): opens its [Chrome Web Store](https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh) page (unlisted) in Chrome; press "Add to Chrome".
+- **Other people's Workshop maps** (optional: Enter does it, `n` skips it). Steam keeps one list of Workshop maps per PC, whoever subscribed, and updates all of them, which can be gigabytes in a club before your own maps arrive. The installer closes Steam, renames `steamapps/workshop/appworkshop_730.acf` to `.bak` and starts Steam again; you may have to sign in. Steam then downloads only your own maps: let it finish before you start CS2. To undo, exit Steam and give the file its old name back.
+- **ExitLag**: downloads [go.erel3.me/exitlag](https://go.erel3.me/exitlag) and starts the installer. The link always points at the latest drop, so a new ExitLag version needs no change here. Last, after "Done!": it is the slowest download, and you can play without waiting for it.
 
 The links above are the fallback when an installer cannot run.
 

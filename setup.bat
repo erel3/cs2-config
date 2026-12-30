@@ -118,12 +118,14 @@ for %%f in (autoexec.cfg listenserver.cfg) do move /y "%CFG%\erel3\%%f" "%CFG%\%
 echo Installed to %CFG%\erel3 + autoexec.cfg + listenserver.cfg
 call :guides
 call :crosshairx
-call :extras
+call :faceplate
+call :workshop
 
 echo.
 echo Done! Launch CS2 - settings apply automatically.
 echo If autoexec doesn't run, add '+exec autoexec' to CS2 launch options.
 echo For practice mode, type 'practice' in console (F11 or 'practice_off' to leave).
+call :exitlag
 pause
 exit /b 0
 
@@ -170,11 +172,56 @@ if "%DL_FAIL%"=="0" for /f "usebackq eol=#" %%a in ("%TEMP%\crosshairx-files.txt
 if "%DL_FAIL%"=="0" (echo CrosshairX settings placed: install it from Steam) else (echo CrosshairX settings failed: run this again later)
 exit /b 0
 
-:: Club PC extras: ExitLag's installer and Faceplate's store page, each skipped
-:: when it is already there. go.erel3.me/exitlag always points at the latest
-:: installer the owner dropped, so a new ExitLag version needs no edit here.
+:: Faceplate's store page, skipped when it is already in Chrome.
+:faceplate
+set "FACEPLATE=https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh"
+echo.
+if exist "%LOCALAPPDATA%\Google\Chrome\User Data\Default\Extensions\fjkapngckegjppadponpdjpcjheemedh" (
+    echo Faceplate already in Chrome
+    exit /b 0
+)
+echo Opening Faceplate in Chrome Web Store: press "Add to Chrome"
+set "CHROME="
+reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe" >nul 2>&1 && set "CHROME=1"
+reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe" >nul 2>&1 && set "CHROME=1"
+if defined CHROME (start "" chrome "%FACEPLATE%") else (start "" "%FACEPLATE%")
+exit /b 0
+
+:: Optional. Steam keeps one list of Workshop maps per PC, whoever subscribed, and updates
+:: all of them: in a club that is gigabytes of other people's maps before your own. Without
+:: the list it downloads only the maps of the account that is signed in. Renamed, not
+:: deleted: the old name brings it back. Steam writes the list when it exits, so it has to
+:: be closed first.
+:: ping is the pause: timeout refuses to run when stdin is redirected.
+:workshop
+set "MAPLIST=%CFG%\..\..\..\..\..\workshop\appworkshop_730.acf"
+if not exist "%MAPLIST%" exit /b 0
+echo.
+echo Optional: stop Steam from updating other people's Workshop maps on this PC.
+echo Steam restarts (you may have to sign in again), then downloads only your own maps.
+set "ANSWER="
+set /p "ANSWER=Press Enter to do it, type n to skip: "
+echo.
+if defined ANSWER exit /b 0
+call :running cs2.exe && (
+    echo CS2 is running, nothing changed: close it, then run this again
+    exit /b 0
+)
+call :running steam.exe && if exist "%STEAM%\steam.exe" start "" "%STEAM%\steam.exe" -shutdown
+for /l %%i in (1,1,30) do call :running steam.exe && ping -n 2 127.0.0.1 >nul
+call :running steam.exe && (
+    echo Steam is still running, nothing changed: exit it from its tray icon, then run this again
+    exit /b 0
+)
+move /y "%MAPLIST%" "%MAPLIST%.bak" >nul 2>&1 && echo Steam forgot the old maps. Let it download yours before you start CS2. || echo Could not rename the list, nothing changed
+if exist "%STEAM%\steam.exe" start "" "%STEAM%\steam.exe"
+exit /b 0
+
+:: ExitLag's installer, skipped when it is already there. Last, after "Done": it is the slowest
+:: download and nobody has to wait for it to play. go.erel3.me/exitlag always points at the
+:: latest installer the owner dropped, so a new ExitLag version needs no edit here.
 :: Detection pipes through findstr instead of trusting reg's exit code.
-:extras
+:exitlag
 set "HAVE="
 for %%k in ("HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall" "HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall" "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall") do (
     reg query %%k /s /f "ExitLag" /d 2>nul | findstr /i "ExitLag" >nul && set "HAVE=1"
@@ -186,17 +233,12 @@ if defined HAVE (
     echo Downloading ExitLag...
     curl -fL --progress-bar "https://go.erel3.me/exitlag" -o "%TEMP%\SetupExitLag.exe" && start "" "%TEMP%\SetupExitLag.exe" || echo ExitLag download failed: open https://go.erel3.me/exitlag in the browser
 )
-set "FACEPLATE=https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh"
-if exist "%LOCALAPPDATA%\Google\Chrome\User Data\Default\Extensions\fjkapngckegjppadponpdjpcjheemedh" (
-    echo Faceplate already in Chrome
-    exit /b 0
-)
-echo Opening Faceplate in Chrome Web Store: press "Add to Chrome"
-set "CHROME="
-reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe" >nul 2>&1 && set "CHROME=1"
-reg query "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe" >nul 2>&1 && set "CHROME=1"
-if defined CHROME (start "" chrome "%FACEPLATE%") else (start "" "%FACEPLATE%")
 exit /b 0
+
+:: call :running <image name>: errorlevel 0 when such a process runs
+:running
+tasklist /fi "imagename eq %~1" 2>nul | findstr /i /c:"%~1" >nul
+exit /b %errorlevel%
 
 :: call :fetch <path in the repo> <destination file>. First mirror that answers wins;
 :: a file that failed on all of them is removed, never left half-written.

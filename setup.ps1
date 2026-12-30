@@ -192,9 +192,51 @@ if (Test-Path "$cxDir\crosshairx-user-preferences.json") {
     else { Write-Host "CrosshairX settings failed on all mirrors: run this again later" -ForegroundColor Yellow }
 }
 
-# Club PC extras: ExitLag's installer and Faceplate's store page, each skipped
-# when it is already there. go.erel3.me/exitlag always points at the latest
-# installer the owner dropped, so a new ExitLag version needs no edit here.
+# Faceplate's store page, skipped when it is already in Chrome.
+$faceplate = "https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh"
+if (Test-Path "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Extensions\fjkapngckegjppadponpdjpcjheemedh") {
+    Write-Host "`nFaceplate already in Chrome" -ForegroundColor Green
+} else {
+    Write-Host "`nOpening Faceplate in Chrome Web Store: press 'Add to Chrome'" -ForegroundColor Cyan
+    try { Start-Process chrome $faceplate -ErrorAction Stop } catch { Start-Process $faceplate }
+}
+
+# Optional. Steam keeps one list of Workshop maps per PC, whoever subscribed, and updates
+# all of them: in a club that is gigabytes of other people's maps before your own. Without
+# the list it downloads only the maps of the account that is signed in. Renamed, not
+# deleted: the old name brings it back. Steam writes the list when it exits, so it has to
+# be closed first.
+$mapList = Join-Path $gameCfgDir "..\..\..\..\..\workshop\appworkshop_730.acf"
+if (Test-Path $mapList) {
+    Write-Host "`nOptional: stop Steam from updating other people's Workshop maps on this PC." -ForegroundColor Cyan
+    Write-Host "Steam restarts (you may have to sign in again), then downloads only your own maps."
+    if ((Read-Host "Press Enter to do it, type n to skip") -eq "") {
+        $steamExe = "$steamPath\steam.exe"
+        if (Get-Process cs2 -ErrorAction SilentlyContinue) {
+            Write-Host "CS2 is running, nothing changed: close it, then run this again" -ForegroundColor Yellow
+        } else {
+            if ((Get-Process steam -ErrorAction SilentlyContinue) -and (Test-Path $steamExe)) { Start-Process $steamExe "-shutdown" }
+            for ($i = 0; $i -lt 30 -and (Get-Process steam -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+            if (Get-Process steam -ErrorAction SilentlyContinue) {
+                Write-Host "Steam is still running, nothing changed: exit it from its tray icon, then run this again" -ForegroundColor Yellow
+            } else {
+                Move-Item $mapList "$mapList.bak" -Force -ErrorAction SilentlyContinue
+                if (Test-Path $mapList) { Write-Host "Could not rename $mapList, nothing changed" -ForegroundColor Yellow }
+                else { Write-Host "Steam forgot the old maps. Let it download yours before you start CS2." -ForegroundColor Green }
+                if (Test-Path $steamExe) { Start-Process $steamExe }
+            }
+        }
+    }
+}
+
+Write-Host "`nDone! Launch CS2 — settings apply automatically." -ForegroundColor Green
+Write-Host "If autoexec doesn't run, add '+exec autoexec' to CS2 launch options." -ForegroundColor Yellow
+Write-Host "For practice mode, type 'practice' in console (F11 or 'practice_off' to leave)." -ForegroundColor Yellow
+Write-Host "For video settings, set them manually in-game (see README)." -ForegroundColor Yellow
+
+# ExitLag's installer, skipped when it is already there. Last, after "Done": it is the slowest
+# download and nobody has to wait for it to play. go.erel3.me/exitlag always points at the
+# latest installer the owner dropped, so a new ExitLag version needs no edit here.
 $uninstall = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*",
              "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*",
              "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*"
@@ -208,14 +250,3 @@ if (Get-ItemProperty $uninstall -ErrorAction SilentlyContinue | Where-Object { $
     if ($LASTEXITCODE -eq 0) { Start-Process $exitlag }
     else { Write-Host "ExitLag download failed: open https://go.erel3.me/exitlag in the browser" -ForegroundColor Yellow }
 }
-$faceplate = "https://chromewebstore.google.com/detail/fjkapngckegjppadponpdjpcjheemedh"
-if (Test-Path "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Extensions\fjkapngckegjppadponpdjpcjheemedh") {
-    Write-Host "Faceplate already in Chrome" -ForegroundColor Green
-} else {
-    Write-Host "Opening Faceplate in Chrome Web Store: press 'Add to Chrome'" -ForegroundColor Cyan
-    try { Start-Process chrome $faceplate -ErrorAction Stop } catch { Start-Process $faceplate }
-}
-Write-Host "`nDone! Launch CS2 — settings apply automatically." -ForegroundColor Green
-Write-Host "If autoexec doesn't run, add '+exec autoexec' to CS2 launch options." -ForegroundColor Yellow
-Write-Host "For practice mode, type 'practice' in console (F11 or 'practice_off' to leave)." -ForegroundColor Yellow
-Write-Host "For video settings, set them manually in-game (see README)." -ForegroundColor Yellow
