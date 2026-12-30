@@ -54,7 +54,7 @@ jobs:
     if: github.event_name != 'schedule'
     runs-on: windows-latest
     steps:
-      # club PCs download the LF files GitHub serves; test those bytes, not a CRLF checkout
+      # club PCs download the bytes GitHub serves; test those, not a converted checkout
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
       - name: setup.ps1, setup.bat, install.bat

@@ -196,6 +196,17 @@ def check_guides():
             errs.append(f"annotations/local/{f} holds a Steam id: this repo is public")
     return errs
 
+def check_batch():
+    """Every line of the .bat files ends in CRLF and is ASCII (why: see the top of setup.bat)."""
+    errs = []
+    for p in sorted(ROOT.glob("*.bat")):
+        data = p.read_bytes()
+        if data.count(b"\n") != data.count(b"\r\n"):
+            errs.append(f"{p.name} has LF line endings: cmd misses labels in it, save it with CRLF")
+        if not data.isascii():
+            errs.append(f"{p.name} is not plain ASCII")
+    return errs
+
 def main():
     known = load_known()
     # known aliases defined within cfg files — collect first pass
@@ -218,7 +229,7 @@ def main():
                 why = value_problem(known[key], args)
                 if why:
                     bad.append((cfg.relative_to(ROOT), lno, name, why))
-    manifest_errs = check_manifest() + check_crosshairx() + check_guides()
+    manifest_errs = check_manifest() + check_crosshairx() + check_guides() + check_batch()
     if unknowns or bad or manifest_errs:
         if unknowns:
             print("UNKNOWN cvars/commands:")

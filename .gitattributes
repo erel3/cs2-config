@@ -1,0 +1,2 @@
+# cmd needs CRLF, and GitHub serves the bytes git holds: no conversion on the way in or out
+*.bat -text

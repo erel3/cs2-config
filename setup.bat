@@ -2,6 +2,8 @@
 chcp 65001 >nul 2>&1
 :: Keep this file ASCII-only: after chcp 65001, cmd misreads lines holding multi-byte
 :: characters (an em dash was enough) and runs fragments of words as commands.
+:: CRLF line endings, also in git: with LF, cmd misses a label at some byte positions,
+:: so any edit could turn a `call :name` into nothing.
 title CS2 Config Installer
 
 :: Multiple public GitHub mirrors - tried in order per file, first-reachable wins.

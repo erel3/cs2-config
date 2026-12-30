@@ -5,7 +5,7 @@
 #
 # Mirrors are swapped for a local HTTP server over this checkout, so the files
 # under test are this commit's, byte for byte (CI checks out with autocrlf off:
-# club PCs download the LF files GitHub serves).
+# club PCs download the bytes GitHub serves).
 #
 # Each case starts from a "previous install": the loose files older versions
 # left in cfg/, a stale file inside erel3/, an old autoexec and one of Valve's
